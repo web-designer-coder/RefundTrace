@@ -1,0 +1,40 @@
+{"label":"refund_failed","text":"My refund failed after the agent told me it was complete."}
+{"label":"refund_failed","text":"The payment provider rejected my refund."}
+{"label":"refund_failed","text":"I was promised the refund but it never went through."}
+{"label":"refund_failed","text":"It says failed when I check the refund status."}
+{"label":"refund_failed","text":"My refund attempt did not succeed."}
+{"label":"refund_failed","text":"The original refund is showing as unsuccessful."}
+{"label":"refund_failed","text":"I still need help because the refund failed."}
+{"label":"refund_failed","text":"Support said refunded, provider now says failed."}
+{"label":"refund_status","text":"Can you tell me when my refund will arrive?"}
+{"label":"refund_status","text":"Where is my refund right now?"}
+{"label":"refund_status","text":"Please check the status of my return payment."}
+{"label":"refund_status","text":"Has the refund been sent yet?"}
+{"label":"refund_status","text":"I want an update on the refund."}
+{"label":"refund_status","text":"What is happening with my money back?"}
+{"label":"refund_status","text":"I have not received a refund update."}
+{"label":"refund_status","text":"Can you check my refund progress?"}
+{"label":"replacement","text":"A replacement refund was issued for part of the amount."}
+{"label":"replacement","text":"The merchant sent another refund attempt."}
+{"label":"replacement","text":"There are two refund references for my order."}
+{"label":"replacement","text":"A new refund replaced the failed payment."}
+{"label":"replacement","text":"The second refund only covers part of the first one."}
+{"label":"replacement","text":"I received a replacement payment attempt."}
+{"label":"replacement","text":"The original refund was replaced by another one."}
+{"label":"replacement","text":"Why is there a partial replacement refund?"}
+{"label":"bank_settlement","text":"The provider says refunded but my bank balance has not changed."}
+{"label":"bank_settlement","text":"When will the refund appear in my bank account?"}
+{"label":"bank_settlement","text":"The payment succeeded but I cannot see it in my statement."}
+{"label":"bank_settlement","text":"Does completed mean the bank has settled the refund?"}
+{"label":"bank_settlement","text":"My bank does not show the credited amount yet."}
+{"label":"bank_settlement","text":"The refund is processing at my bank."}
+{"label":"bank_settlement","text":"The processor says paid but the funds are missing."}
+{"label":"bank_settlement","text":"Is a successful provider refund proof of bank receipt?"}
+{"label":"other","text":"Please change my delivery address."}
+{"label":"other","text":"I need to cancel my subscription."}
+{"label":"other","text":"Can I return this item for a different size?"}
+{"label":"other","text":"I want to dispute a charge I do not recognize."}
+{"label":"other","text":"How do I update my account email?"}
+{"label":"other","text":"The package has not arrived."}
+{"label":"other","text":"Please help me reset my password."}
+{"label":"other","text":"I have a question about product warranty."}

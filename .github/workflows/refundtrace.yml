@@ -1,0 +1,75 @@
+name: RefundTrace release
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install locked dependencies and initialize disposable PostgreSQL
+        run: |
+          python -m pip install uv==0.12.5
+          uv sync --locked
+          npm --prefix web ci
+          umask 077
+          echo "POSTGRES_PASSWORD=$(openssl rand -hex 32)" > .env
+          echo "RELEASE_DB_PASSWORD=$(openssl rand -hex 32)" > .release.env
+          docker compose up -d --wait db
+          uv run --frozen python -m service.setup
+      - name: Code and dependency checks
+        run: |
+          uv run --frozen ruff check service tests scripts
+          uv run --frozen ruff format --check service tests scripts
+          uvx pip-audit --path .venv/lib/python3.13/site-packages
+          npm --prefix web audit --omit=dev --audit-level=high
+          uvx cfn-lint infra/demo.yaml
+      - name: Verify application and AI
+        run: |
+          uv run --frozen pytest -q
+          uv run --frozen python -m scripts.evaluate_ai > evaluation.json
+          uv run --frozen python -m scripts.investigation_baseline --profile lexical --gate --output investigation-evaluation.json
+          npm --prefix web run test:schema
+          npm --prefix web run test:postgres
+          npm --prefix web run typecheck
+      - name: Deploy isolated stack and exercise recovery
+        env:
+          COMPOSE_PROJECT_NAME: tracedot-qa-ci
+          RELEASE_PORT: '3394'
+          SMOKE_WRITES: '1'
+        run: |
+          docker compose --env-file .release.env -f compose.release.yaml build api web
+          docker compose --env-file .release.env -f compose.release.yaml up -d --wait --no-build
+          uv run --frozen python -m scripts.release_check --drill
+          uv run --frozen --with playwright==1.66.0 python -m playwright install --with-deps chromium
+          uv run --frozen --with playwright==1.66.0 python -m scripts.browser_check
+          uv run --frozen --with playwright==1.66.0 python -m scripts.browser_registration
+          uv run --frozen python -m scripts.onboarding_demo --verify-all
+          uv run --frozen python -m scripts.package_demo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tracedot-${{ github.sha }}
+          path: |
+            data/local/releases/*.tar.gz
+            evaluation.json
+            investigation-evaluation.json
+            infra/demo.yaml
+          if-no-files-found: error
+          retention-days: 7
+      - name: Stop disposable services
+        if: always()
+        run: |
+          if [ -f .release.env ]; then docker compose -p tracedot-qa-ci --env-file .release.env -f compose.release.yaml down; fi
+          if [ -f .env ]; then docker compose down; fi

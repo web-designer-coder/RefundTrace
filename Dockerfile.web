@@ -1,0 +1,20 @@
+FROM public.ecr.aws/docker/library/node:24-bookworm-slim AS build
+ENV NEXT_TELEMETRY_DISABLED=1 REFUNDTRACE_API_URL=http://api:8100
+WORKDIR /app/web
+COPY web/package*.json ./
+RUN --mount=type=cache,target=/root/.npm npm ci --no-audit --no-fund --fetch-retries=4 --fetch-timeout=300000 --maxsockets=6 --loglevel=http
+COPY fonts /app/fonts
+COPY fixtures/0482.json /app/fixtures/0482.json
+COPY web/ ./
+ENV NEXT_PUBLIC_ISOLATED_DEMO=true
+RUN --mount=type=cache,target=/root/.npm npm run build && npm prune --omit=dev --no-audit --no-fund --prefer-offline
+
+FROM public.ecr.aws/docker/library/node:24-bookworm-slim
+WORKDIR /app/web
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 REFUNDTRACE_API_URL=http://api:8100
+COPY --from=build /app/web/node_modules node_modules
+COPY --from=build /app/web/.next .next
+COPY web/package.json web/next.config.mjs ./
+COPY web/public public
+USER node
+CMD ["node","node_modules/next/dist/bin/next","start","--hostname","0.0.0.0","--port","3100"]

@@ -1,0 +1,42 @@
+{
+  "dataset": {
+    "intent_examples": 40,
+    "retrieval_queries": 12,
+    "classes": [
+      "bank_settlement",
+      "other",
+      "refund_failed",
+      "refund_status",
+      "replacement"
+    ]
+  },
+  "intent": {
+    "tfidf_logistic_macro_f1_4fold": 0.6698,
+    "keyword_baseline_macro_f1": 0.7196,
+    "evaluation": "stratified 4-fold cross-validation; fixed random seed 17"
+  },
+  "retrieval": {
+    "recall_at_1": 1.0,
+    "recall_at_3": 1.0,
+    "mrr": 1.0,
+    "ranks": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "limitations": [
+    "Synthetic, small, English-only examples. These scores do not predict merchant performance.",
+    "Intent confidence is not calibrated. Low-confidence and other intents require human review.",
+    "Retrieval returns policy excerpts. No generative model or payment tool is enabled."
+  ]
+}

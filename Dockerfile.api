@@ -1,0 +1,17 @@
+FROM public.ecr.aws/docker/library/python:3.13-slim AS build
+WORKDIR /app
+RUN pip install --no-cache-dir uv==0.12.5
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --no-dev --no-install-project --no-cache
+
+FROM public.ecr.aws/docker/library/python:3.13-slim
+ENV PATH="/app/.venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+WORKDIR /app
+COPY --from=build /app/.venv .venv
+COPY service service
+COPY fixtures fixtures
+COPY db db
+COPY data/policy data/policy
+RUN install -o 10001 -g 10001 -m 700 -d /app/data/local /app/accounts
+USER 10001:10001
+CMD ["uvicorn","service.api.main:app","--host","0.0.0.0","--port","8100","--no-proxy-headers","--no-access-log"]

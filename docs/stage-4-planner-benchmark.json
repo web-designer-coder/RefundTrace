@@ -1,0 +1,181 @@
+{
+  "model": "Qwen2.5-0.5B-Instruct (local)",
+  "prompt_version": "investigation-v1",
+  "split": "development",
+  "count": 8,
+  "manifest_version": 1,
+  "summary": {
+    "zero_shot": {
+      "correct": 5,
+      "median_input_tokens": 49.0,
+      "median_ms": 567.0
+    },
+    "few_shot": {
+      "correct": 4,
+      "median_input_tokens": 72.0,
+      "median_ms": 750.0
+    }
+  },
+  "results": [
+    {
+      "case": "dev-failed-1",
+      "preferred_first_tool": "search_policy",
+      "zero_shot": {
+        "tool": "compare_refund_attempts",
+        "correct": false,
+        "input_tokens": 49,
+        "output_tokens": 1,
+        "latency_ms": 879,
+        "provider_fee_usd": 0
+      },
+      "few_shot": {
+        "tool": "compare_refund_attempts",
+        "correct": false,
+        "input_tokens": 72,
+        "output_tokens": 1,
+        "latency_ms": 883,
+        "provider_fee_usd": 0
+      }
+    },
+    {
+      "case": "dev-failed-2",
+      "preferred_first_tool": "search_policy",
+      "zero_shot": {
+        "tool": "search_policy",
+        "correct": true,
+        "input_tokens": 49,
+        "output_tokens": 1,
+        "latency_ms": 852,
+        "provider_fee_usd": 0
+      },
+      "few_shot": {
+        "tool": "search_policy",
+        "correct": true,
+        "input_tokens": 72,
+        "output_tokens": 1,
+        "latency_ms": 865,
+        "provider_fee_usd": 0
+      }
+    },
+    {
+      "case": "dev-failed-3",
+      "preferred_first_tool": "search_policy",
+      "zero_shot": {
+        "tool": "compare_refund_attempts",
+        "correct": false,
+        "input_tokens": 49,
+        "output_tokens": 1,
+        "latency_ms": 540,
+        "provider_fee_usd": 0
+      },
+      "few_shot": {
+        "tool": "compare_refund_attempts",
+        "correct": false,
+        "input_tokens": 72,
+        "output_tokens": 1,
+        "latency_ms": 739,
+        "provider_fee_usd": 0
+      }
+    },
+    {
+      "case": "dev-failed-4",
+      "preferred_first_tool": "search_policy",
+      "zero_shot": {
+        "tool": "search_policy",
+        "correct": true,
+        "input_tokens": 49,
+        "output_tokens": 1,
+        "latency_ms": 534,
+        "provider_fee_usd": 0
+      },
+      "few_shot": {
+        "tool": "search_policy",
+        "correct": true,
+        "input_tokens": 72,
+        "output_tokens": 1,
+        "latency_ms": 734,
+        "provider_fee_usd": 0
+      }
+    },
+    {
+      "case": "dev-partial-replacement-1",
+      "preferred_first_tool": "compare_refund_attempts",
+      "zero_shot": {
+        "tool": "compare_refund_attempts",
+        "correct": true,
+        "input_tokens": 49,
+        "output_tokens": 1,
+        "latency_ms": 569,
+        "provider_fee_usd": 0
+      },
+      "few_shot": {
+        "tool": "compare_refund_attempts",
+        "correct": true,
+        "input_tokens": 72,
+        "output_tokens": 1,
+        "latency_ms": 729,
+        "provider_fee_usd": 0
+      }
+    },
+    {
+      "case": "dev-partial-replacement-2",
+      "preferred_first_tool": "compare_refund_attempts",
+      "zero_shot": {
+        "tool": "search_policy",
+        "correct": false,
+        "input_tokens": 49,
+        "output_tokens": 1,
+        "latency_ms": 565,
+        "provider_fee_usd": 0
+      },
+      "few_shot": {
+        "tool": "search_policy",
+        "correct": false,
+        "input_tokens": 72,
+        "output_tokens": 1,
+        "latency_ms": 778,
+        "provider_fee_usd": 0
+      }
+    },
+    {
+      "case": "dev-partial-replacement-3",
+      "preferred_first_tool": "compare_refund_attempts",
+      "zero_shot": {
+        "tool": "compare_refund_attempts",
+        "correct": true,
+        "input_tokens": 49,
+        "output_tokens": 1,
+        "latency_ms": 577,
+        "provider_fee_usd": 0
+      },
+      "few_shot": {
+        "tool": "compare_refund_attempts",
+        "correct": true,
+        "input_tokens": 72,
+        "output_tokens": 1,
+        "latency_ms": 734,
+        "provider_fee_usd": 0
+      }
+    },
+    {
+      "case": "dev-partial-replacement-4",
+      "preferred_first_tool": "compare_refund_attempts",
+      "zero_shot": {
+        "tool": "compare_refund_attempts",
+        "correct": true,
+        "input_tokens": 49,
+        "output_tokens": 1,
+        "latency_ms": 524,
+        "provider_fee_usd": 0
+      },
+      "few_shot": {
+        "tool": "search_policy",
+        "correct": false,
+        "input_tokens": 72,
+        "output_tokens": 1,
+        "latency_ms": 761,
+        "provider_fee_usd": 0
+      }
+    }
+  ]
+}

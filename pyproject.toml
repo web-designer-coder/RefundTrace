@@ -1,0 +1,31 @@
+[project]
+name = "refundtrace"
+version = "0.1.0"
+description = "Refund investigation and human-reviewed correction workflow"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.34,<1",
+    "pydantic>=2.10,<3",
+    "psycopg[binary,pool]>=3.2,<4",
+    "argon2-cffi>=23",
+    "python-dotenv>=1,<2",
+    "scikit-learn>=1.10.0",
+    "stripe>=17.1.0",
+    "openai>=3.72.0",
+    "requests>=2.34.2",
+    "onnxruntime>=1.32.0",
+    "tokenizers>=1.0.0",
+    "pypdf>=6.14,<8",
+]
+
+[dependency-groups]
+dev = ["httpx2>=2,<3", "pytest>=8,<10", "ruff>=0.11,<1"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+

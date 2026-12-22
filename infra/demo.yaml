@@ -1,0 +1,113 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Private Tracedot synthetic demo on one Ubuntu host with SSM access only
+Parameters:
+  AlarmTopic:
+    Type: String
+    Default: ''
+    Description: Optional existing SNS topic ARN for failure and recovery notifications
+  Vpc:
+    Type: AWS::EC2::VPC::Id
+  Subnet:
+    Type: AWS::EC2::Subnet::Id
+    Description: Private subnet in the selected VPC with outbound HTTPS and package mirror access via NAT
+  Image:
+    Type: AWS::EC2::Image::Id
+    Description: Canonical Ubuntu Server 24.04 LTS amd64 with SSM agent
+  Bucket:
+    Type: String
+    AllowedPattern: '[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]'
+    Description: Private regional bucket containing releases/<Digest>.tar.gz
+  Digest:
+    Type: String
+    AllowedPattern: '[0-9a-f]{64}'
+Conditions:
+  SendAlerts: !Not [!Equals [!Ref AlarmTopic, '']]
+Resources:
+  Firewall:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Outbound only for SSM and build dependencies
+      VpcId: !Ref Vpc
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: ec2.amazonaws.com}
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub arn:${AWS::Partition}:iam::aws:policy/AmazonSSMManagedInstanceCore
+      Policies:
+        - PolicyName: ReadRelease
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub arn:${AWS::Partition}:s3:::${Bucket}/releases/${Digest}.tar.gz
+  Profile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles: [!Ref Role]
+  Host:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: t3.medium
+      ImageId: !Ref Image
+      IamInstanceProfile: !Ref Profile
+      NetworkInterfaces:
+        - AssociatePublicIpAddress: false
+          DeviceIndex: '0'
+          SubnetId: !Ref Subnet
+          GroupSet: [!Ref Firewall]
+      MetadataOptions:
+        HttpTokens: required
+        HttpPutResponseHopLimit: 1
+      BlockDeviceMappings:
+        - DeviceName: /dev/sda1
+          Ebs:
+            Encrypted: true
+            VolumeType: gp3
+            VolumeSize: 32
+            DeleteOnTermination: true
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          set -eu
+          umask 077
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update
+          apt-get install -y docker.io docker-compose-v2 python3-boto3
+          systemctl enable --now docker
+          install -d -m 700 /opt/tracedot
+          cd /opt/tracedot
+          python3 -c "import boto3; boto3.client('s3',region_name='${AWS::Region}').download_file('${Bucket}','releases/${Digest}.tar.gz','bundle.tgz')"
+          echo '${Digest}  bundle.tgz' | sha256sum -c -
+          umask 022
+          tar --no-same-permissions -xzf bundle.tgz
+          umask 077
+          test -f .release.env || echo "RELEASE_DB_PASSWORD=$(openssl rand -hex 32)" > .release.env
+          export RELEASE_TAG=${Digest}
+          docker compose --env-file .release.env -f compose.release.yaml build api web
+          docker compose --env-file .release.env -f compose.release.yaml up --no-build -d --wait
+          curl -fsS http://127.0.0.1:3310/api/v1/preview/0482 > /dev/null
+  HostAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmActions: !If [SendAlerts, [!Ref AlarmTopic], !Ref AWS::NoValue]
+      OKActions: !If [SendAlerts, [!Ref AlarmTopic], !Ref AWS::NoValue]
+      Namespace: AWS/EC2
+      MetricName: StatusCheckFailed
+      Dimensions:
+        - Name: InstanceId
+          Value: !Ref Host
+      Statistic: Maximum
+      Period: 60
+      EvaluationPeriods: 2
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+Outputs:
+  Instance:
+    Value: !Ref Host

@@ -1,0 +1,86 @@
+name: tracedot-release
+x-service: &service
+  restart: unless-stopped
+  logging:
+    driver: local
+    options: {max-size: "10m", max-file: "3"}
+x-app: &app
+  <<: *service
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+x-api: &api
+  <<: *app
+  image: tracedot-api:${RELEASE_TAG:-local}
+  build:
+    context: .
+    dockerfile: Dockerfile.api
+services:
+  db:
+    <<: *service
+    image: ${REFUNDTRACE_DB_IMAGE:-pgvector/pgvector:1.0.0-pg17}
+    environment:
+      POSTGRES_USER: refundtrace
+      POSTGRES_DB: refundtrace_dev
+      POSTGRES_PASSWORD: ${RELEASE_DB_PASSWORD:?Set a separate release password}
+    volumes: [database:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "refundtrace", "-d", "refundtrace_dev"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+  migrate:
+    <<: *app
+    image: tracedot-api:${RELEASE_TAG:-local}
+    restart: "no"
+    command: [python, -m, service.setup]
+    environment:
+      REFUNDTRACE_DB_HOST: db
+      REFUNDTRACE_ACCOUNTS: /app/accounts/accounts.txt
+      POSTGRES_PASSWORD: ${RELEASE_DB_PASSWORD:?Set a separate release password}
+    volumes: [runtime:/app/data/local, accounts:/app/accounts]
+    depends_on:
+      db: {condition: service_healthy}
+  api:
+    <<: *api
+    environment:
+      REFUNDTRACE_DB_HOST: db
+      LOCAL_AI: ${LOCAL_AI:-0}
+      LOCAL_MODEL_DIR: /app/models
+      POLICY_SEARCH_MODE: ${POLICY_SEARCH_MODE:-lexical}
+      OPENAI_NATIVE_TOOLS: ${OPENAI_NATIVE_TOOLS:-0}
+      OPENAI_API_KEY: ${REFUNDTRACE_HOSTED_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1-mini}
+      REFUNDTRACE_UPLOAD_USER_PER_MINUTE: ${REFUNDTRACE_UPLOAD_USER_PER_MINUTE:-12}
+      REFUNDTRACE_UPLOAD_TENANT_PER_MINUTE: ${REFUNDTRACE_UPLOAD_TENANT_PER_MINUTE:-40}
+      REFUNDTRACE_INVESTIGATE_USER_PER_MINUTE: ${REFUNDTRACE_INVESTIGATE_USER_PER_MINUTE:-30}
+      REFUNDTRACE_INVESTIGATE_TENANT_PER_MINUTE: ${REFUNDTRACE_INVESTIGATE_TENANT_PER_MINUTE:-120}
+      REFUNDTRACE_ORIGIN: http://127.0.0.1:${RELEASE_PORT:-3310}
+    volumes: [runtime:/app/data/local:ro, ./data/local/models:/app/models:ro]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8100/readyz',timeout=6)"]
+      interval: 5s
+      timeout: 8s
+      retries: 12
+      start_period: 75s
+  web:
+    <<: *app
+    image: tracedot-web:${RELEASE_TAG:-local}
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    ports: ["127.0.0.1:${RELEASE_PORT:-3310}:3100"]
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3100/api/v1/preview/0482').then(r=>process.exit(r.ok?0:1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+volumes:
+  database:
+  runtime:
+  accounts:

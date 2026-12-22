@@ -1,0 +1,2719 @@
+{
+  "cases": 40,
+  "split": "development",
+  "source_manifest": {
+    "version": 1,
+    "splits": {
+      "development": {
+        "count": 40,
+        "sha256": "85502fd0d92846f87ffd12590c0e2d4466cf1c790ac987f8cfeb98c84af07aaf"
+      },
+      "holdout": {
+        "count": 20,
+        "sha256": "1d49d45b31ffb42ceb246a5e44baab980705d444aa56f5ff61341740cd5c77f3"
+      }
+    }
+  },
+  "corpus": "Six canonical Stage 1 sections mirrored with page references",
+  "summary": {
+    "lexical": {
+      "recall_at_2": 0.725,
+      "recall_at_5": 0.8625,
+      "context_precision_at_5": 0.2229,
+      "mrr_at_5": 0.7125,
+      "p95_ms": 9.7
+    },
+    "vector": {
+      "recall_at_2": 0.525,
+      "recall_at_5": 0.85,
+      "context_precision_at_5": 0.185,
+      "mrr_at_5": 0.5,
+      "p95_ms": 67.7
+    },
+    "hybrid": {
+      "recall_at_2": 0.675,
+      "recall_at_5": 0.9125,
+      "context_precision_at_5": 0.195,
+      "mrr_at_5": 0.6496,
+      "p95_ms": 71.71
+    },
+    "lexical_rewrite": {
+      "recall_at_2": 0.8125,
+      "recall_at_5": 0.875,
+      "context_precision_at_5": 0.2063,
+      "mrr_at_5": 0.7417,
+      "p95_ms": 4.75
+    },
+    "lexical_context": {
+      "recall_at_2": 0.8125,
+      "recall_at_5": 0.875,
+      "context_precision_at_5": 0.2063,
+      "mrr_at_5": 0.7417,
+      "p95_ms": 8.44
+    },
+    "hybrid_rerank": {
+      "recall_at_2": 0.7,
+      "recall_at_5": 0.9125,
+      "context_precision_at_5": 0.195,
+      "mrr_at_5": 0.6821,
+      "p95_ms": 72.78
+    }
+  },
+  "rows": [
+    {
+      "id": "dev-failed-1",
+      "expected": [
+        "P-01"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-05",
+            "P-04",
+            "P-06"
+          ],
+          "latency_ms": 18.79
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-02",
+            "P-05",
+            "P-04"
+          ],
+          "latency_ms": 59.53
+        },
+        "hybrid": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-05",
+            "P-04",
+            "P-03"
+          ],
+          "latency_ms": 66.84
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-02",
+            "P-04",
+            "P-06"
+          ],
+          "latency_ms": 15.73
+        },
+        "lexical_context": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-02",
+            "P-04",
+            "P-06"
+          ],
+          "latency_ms": 18.51
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-05",
+            "P-04",
+            "P-06"
+          ],
+          "latency_ms": 73.1
+        }
+      }
+    },
+    {
+      "id": "dev-failed-2",
+      "expected": [
+        "P-01"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-05",
+            "P-02",
+            "P-01",
+            "P-03",
+            "P-04"
+          ],
+          "latency_ms": 11.2
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-02",
+            "P-03",
+            "P-06"
+          ],
+          "latency_ms": 95.66
+        },
+        "hybrid": {
+          "policies": [
+            "P-05",
+            "P-01",
+            "P-02",
+            "P-03",
+            "P-04"
+          ],
+          "latency_ms": 99.51
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-05",
+            "P-04",
+            "P-03"
+          ],
+          "latency_ms": 14.52
+        },
+        "lexical_context": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-05",
+            "P-04",
+            "P-03"
+          ],
+          "latency_ms": 13.94
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-05",
+            "P-01",
+            "P-02",
+            "P-03",
+            "P-04"
+          ],
+          "latency_ms": 99.49
+        }
+      }
+    },
+    {
+      "id": "dev-failed-3",
+      "expected": [
+        "P-01"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-04",
+            "P-06",
+            "P-05"
+          ],
+          "latency_ms": 4.14
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-02",
+            "P-04"
+          ],
+          "latency_ms": 67.7
+        },
+        "hybrid": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-04",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 71.71
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-03",
+            "P-04",
+            "P-05"
+          ],
+          "latency_ms": 3.91
+        },
+        "lexical_context": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-03",
+            "P-04",
+            "P-05"
+          ],
+          "latency_ms": 7.8
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-04",
+            "P-06"
+          ],
+          "latency_ms": 72.02
+        }
+      }
+    },
+    {
+      "id": "dev-failed-4",
+      "expected": [
+        "P-01"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-03",
+            "P-04"
+          ],
+          "latency_ms": 3.88
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-02",
+            "P-04"
+          ],
+          "latency_ms": 64.2
+        },
+        "hybrid": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-03",
+            "P-04",
+            "P-05"
+          ],
+          "latency_ms": 66.82
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-01",
+            "P-04",
+            "P-02",
+            "P-03",
+            "P-05"
+          ],
+          "latency_ms": 4.25
+        },
+        "lexical_context": {
+          "policies": [
+            "P-01",
+            "P-04",
+            "P-02",
+            "P-03",
+            "P-05"
+          ],
+          "latency_ms": 6.88
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-03",
+            "P-05",
+            "P-04"
+          ],
+          "latency_ms": 65.64
+        }
+      }
+    },
+    {
+      "id": "dev-partial-replacement-1",
+      "expected": [
+        "P-02"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-02",
+            "P-01"
+          ],
+          "latency_ms": 3.54
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-03",
+            "P-05",
+            "P-04"
+          ],
+          "latency_ms": 64.35
+        },
+        "hybrid": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-04"
+          ],
+          "latency_ms": 68.72
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-05"
+          ],
+          "latency_ms": 3.78
+        },
+        "lexical_context": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-05"
+          ],
+          "latency_ms": 7.68
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-04"
+          ],
+          "latency_ms": 69.19
+        }
+      }
+    },
+    {
+      "id": "dev-partial-replacement-2",
+      "expected": [
+        "P-02"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-06"
+          ],
+          "latency_ms": 2.96
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-02",
+            "P-04"
+          ],
+          "latency_ms": 46.3
+        },
+        "hybrid": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-05",
+            "P-03",
+            "P-06"
+          ],
+          "latency_ms": 48.98
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-06"
+          ],
+          "latency_ms": 2.96
+        },
+        "lexical_context": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-06"
+          ],
+          "latency_ms": 5.42
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-06"
+          ],
+          "latency_ms": 49.1
+        }
+      }
+    },
+    {
+      "id": "dev-partial-replacement-3",
+      "expected": [
+        "P-02"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-05"
+          ],
+          "latency_ms": 2.52
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-03",
+            "P-05",
+            "P-04"
+          ],
+          "latency_ms": 49.59
+        },
+        "hybrid": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-04"
+          ],
+          "latency_ms": 52.32
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-05"
+          ],
+          "latency_ms": 2.69
+        },
+        "lexical_context": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-05"
+          ],
+          "latency_ms": 4.63
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-04"
+          ],
+          "latency_ms": 51.08
+        }
+      }
+    },
+    {
+      "id": "dev-partial-replacement-4",
+      "expected": [
+        "P-02"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-03",
+            "P-01",
+            "P-02",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 2.74
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-02",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 42.96
+        },
+        "hybrid": {
+          "policies": [
+            "P-03",
+            "P-01",
+            "P-02",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 46.54
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 4.75
+        },
+        "lexical_context": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 5.76
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-03",
+            "P-01",
+            "P-02",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 46.04
+        }
+      }
+    },
+    {
+      "id": "dev-full-replacement-1",
+      "expected": [
+        "P-02"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-03"
+          ],
+          "latency_ms": 2.53
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-03",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 44.96
+        },
+        "hybrid": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 47.43
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-03"
+          ],
+          "latency_ms": 2.81
+        },
+        "lexical_context": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-03"
+          ],
+          "latency_ms": 5.1
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 47.1
+        }
+      }
+    },
+    {
+      "id": "dev-full-replacement-2",
+      "expected": [
+        "P-02"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-03",
+            "P-06",
+            "P-04"
+          ],
+          "latency_ms": 2.62
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-02",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 40.44
+        },
+        "hybrid": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-03",
+            "P-06",
+            "P-05"
+          ],
+          "latency_ms": 43.82
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-03",
+            "P-06",
+            "P-04"
+          ],
+          "latency_ms": 2.96
+        },
+        "lexical_context": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-03",
+            "P-06",
+            "P-04"
+          ],
+          "latency_ms": 5.22
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-03",
+            "P-06",
+            "P-05"
+          ],
+          "latency_ms": 42.92
+        }
+      }
+    },
+    {
+      "id": "dev-full-replacement-3",
+      "expected": [
+        "P-02"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-05",
+            "P-04",
+            "P-03"
+          ],
+          "latency_ms": 9.7
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-03",
+            "P-05",
+            "P-04"
+          ],
+          "latency_ms": 43.02
+        },
+        "hybrid": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-04"
+          ],
+          "latency_ms": 44.6
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-04"
+          ],
+          "latency_ms": 3.38
+        },
+        "lexical_context": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-04"
+          ],
+          "latency_ms": 5.72
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-04"
+          ],
+          "latency_ms": 45.88
+        }
+      }
+    },
+    {
+      "id": "dev-full-replacement-4",
+      "expected": [
+        "P-02"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-03",
+            "P-05"
+          ],
+          "latency_ms": 3.03
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-03",
+            "P-05",
+            "P-04"
+          ],
+          "latency_ms": 46.15
+        },
+        "hybrid": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-04"
+          ],
+          "latency_ms": 50.0
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-03",
+            "P-05"
+          ],
+          "latency_ms": 3.66
+        },
+        "lexical_context": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-03",
+            "P-05"
+          ],
+          "latency_ms": 5.96
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-04"
+          ],
+          "latency_ms": 49.53
+        }
+      }
+    },
+    {
+      "id": "dev-bank-settlement-1",
+      "expected": [
+        "P-03"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-04",
+            "P-06",
+            "P-05"
+          ],
+          "latency_ms": 3.95
+        },
+        "vector": {
+          "policies": [
+            "P-03",
+            "P-01",
+            "P-05",
+            "P-04",
+            "P-02"
+          ],
+          "latency_ms": 52.11
+        },
+        "hybrid": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-04",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 55.75
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-03",
+            "P-04",
+            "P-06"
+          ],
+          "latency_ms": 3.78
+        },
+        "lexical_context": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-03",
+            "P-04",
+            "P-06"
+          ],
+          "latency_ms": 7.27
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-03",
+            "P-01",
+            "P-05",
+            "P-04",
+            "P-06"
+          ],
+          "latency_ms": 55.8
+        }
+      }
+    },
+    {
+      "id": "dev-bank-settlement-2",
+      "expected": [
+        "P-03"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-03",
+            "P-05",
+            "P-02",
+            "P-06",
+            "P-04"
+          ],
+          "latency_ms": 3.67
+        },
+        "vector": {
+          "policies": [
+            "P-03",
+            "P-01",
+            "P-05",
+            "P-02",
+            "P-04"
+          ],
+          "latency_ms": 49.09
+        },
+        "hybrid": {
+          "policies": [
+            "P-03",
+            "P-05",
+            "P-02",
+            "P-06",
+            "P-04"
+          ],
+          "latency_ms": 52.88
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-02",
+            "P-03",
+            "P-05",
+            "P-01",
+            "P-06"
+          ],
+          "latency_ms": 3.73
+        },
+        "lexical_context": {
+          "policies": [
+            "P-02",
+            "P-03",
+            "P-05",
+            "P-01",
+            "P-06"
+          ],
+          "latency_ms": 8.44
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-03",
+            "P-05",
+            "P-06",
+            "P-02",
+            "P-04"
+          ],
+          "latency_ms": 51.92
+        }
+      }
+    },
+    {
+      "id": "dev-bank-settlement-3",
+      "expected": [
+        "P-03"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-03",
+            "P-05",
+            "P-06",
+            "P-01",
+            "P-04"
+          ],
+          "latency_ms": 2.88
+        },
+        "vector": {
+          "policies": [
+            "P-03",
+            "P-01",
+            "P-05",
+            "P-04",
+            "P-02"
+          ],
+          "latency_ms": 35.24
+        },
+        "hybrid": {
+          "policies": [
+            "P-03",
+            "P-05",
+            "P-01",
+            "P-06",
+            "P-04"
+          ],
+          "latency_ms": 38.28
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-02",
+            "P-03",
+            "P-01",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 2.6
+        },
+        "lexical_context": {
+          "policies": [
+            "P-02",
+            "P-03",
+            "P-01",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 4.94
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-03",
+            "P-05",
+            "P-01",
+            "P-06",
+            "P-04"
+          ],
+          "latency_ms": 38.2
+        }
+      }
+    },
+    {
+      "id": "dev-bank-settlement-4",
+      "expected": [
+        "P-03"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-02",
+            "P-06"
+          ],
+          "latency_ms": 3.44
+        },
+        "vector": {
+          "policies": [
+            "P-03",
+            "P-01",
+            "P-05",
+            "P-02",
+            "P-04"
+          ],
+          "latency_ms": 44.4
+        },
+        "hybrid": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-02",
+            "P-06"
+          ],
+          "latency_ms": 47.8
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 3.31
+        },
+        "lexical_context": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 6.75
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-06",
+            "P-02"
+          ],
+          "latency_ms": 47.31
+        }
+      }
+    },
+    {
+      "id": "dev-pending-provider-1",
+      "expected": [
+        "P-04"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-01",
+            "P-04",
+            "P-02",
+            "P-03",
+            "P-06"
+          ],
+          "latency_ms": 3.9
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-04",
+            "P-02"
+          ],
+          "latency_ms": 49.28
+        },
+        "hybrid": {
+          "policies": [
+            "P-01",
+            "P-04",
+            "P-03",
+            "P-02",
+            "P-05"
+          ],
+          "latency_ms": 51.77
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-04",
+            "P-01",
+            "P-02",
+            "P-05",
+            "P-03"
+          ],
+          "latency_ms": 2.49
+        },
+        "lexical_context": {
+          "policies": [
+            "P-04",
+            "P-01",
+            "P-02",
+            "P-05",
+            "P-03"
+          ],
+          "latency_ms": 4.46
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-01",
+            "P-04",
+            "P-03",
+            "P-05",
+            "P-02"
+          ],
+          "latency_ms": 49.48
+        }
+      }
+    },
+    {
+      "id": "dev-pending-provider-2",
+      "expected": [
+        "P-04"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-04",
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 3.46
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-04",
+            "P-02"
+          ],
+          "latency_ms": 43.16
+        },
+        "hybrid": {
+          "policies": [
+            "P-01",
+            "P-04",
+            "P-03",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 46.48
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-04",
+            "P-01",
+            "P-05",
+            "P-02",
+            "P-03"
+          ],
+          "latency_ms": 3.65
+        },
+        "lexical_context": {
+          "policies": [
+            "P-04",
+            "P-01",
+            "P-05",
+            "P-02",
+            "P-03"
+          ],
+          "latency_ms": 7.12
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-01",
+            "P-04",
+            "P-03",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 46.42
+        }
+      }
+    },
+    {
+      "id": "dev-pending-provider-3",
+      "expected": [
+        "P-04"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-04",
+            "P-06"
+          ],
+          "latency_ms": 3.51
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-02",
+            "P-04"
+          ],
+          "latency_ms": 46.74
+        },
+        "hybrid": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-04",
+            "P-06"
+          ],
+          "latency_ms": 50.65
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-04",
+            "P-01",
+            "P-02",
+            "P-05",
+            "P-03"
+          ],
+          "latency_ms": 4.03
+        },
+        "lexical_context": {
+          "policies": [
+            "P-04",
+            "P-01",
+            "P-02",
+            "P-05",
+            "P-03"
+          ],
+          "latency_ms": 4.78
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-06",
+            "P-04"
+          ],
+          "latency_ms": 48.52
+        }
+      }
+    },
+    {
+      "id": "dev-pending-provider-4",
+      "expected": [
+        "P-04"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-02",
+            "P-04",
+            "P-05",
+            "P-01",
+            "P-03"
+          ],
+          "latency_ms": 3.52
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-02",
+            "P-04"
+          ],
+          "latency_ms": 40.03
+        },
+        "hybrid": {
+          "policies": [
+            "P-02",
+            "P-05",
+            "P-01",
+            "P-04",
+            "P-03"
+          ],
+          "latency_ms": 43.46
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-04",
+            "P-02",
+            "P-01",
+            "P-05",
+            "P-03"
+          ],
+          "latency_ms": 2.89
+        },
+        "lexical_context": {
+          "policies": [
+            "P-04",
+            "P-02",
+            "P-01",
+            "P-05",
+            "P-03"
+          ],
+          "latency_ms": 5.34
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-05",
+            "P-04",
+            "P-02",
+            "P-01",
+            "P-03"
+          ],
+          "latency_ms": 42.59
+        }
+      }
+    },
+    {
+      "id": "dev-missing-provider-1",
+      "expected": [
+        "P-04"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-04",
+            "P-05",
+            "P-01",
+            "P-03",
+            "P-06"
+          ],
+          "latency_ms": 2.57
+        },
+        "vector": {
+          "policies": [
+            "P-04",
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-02"
+          ],
+          "latency_ms": 38.06
+        },
+        "hybrid": {
+          "policies": [
+            "P-04",
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-06"
+          ],
+          "latency_ms": 40.6
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-04",
+            "P-05",
+            "P-01",
+            "P-03",
+            "P-06"
+          ],
+          "latency_ms": 2.54
+        },
+        "lexical_context": {
+          "policies": [
+            "P-04",
+            "P-05",
+            "P-01",
+            "P-03",
+            "P-06"
+          ],
+          "latency_ms": 4.85
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-04",
+            "P-03",
+            "P-06"
+          ],
+          "latency_ms": 40.39
+        }
+      }
+    },
+    {
+      "id": "dev-missing-provider-2",
+      "expected": [
+        "P-04"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-04",
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 2.74
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-04",
+            "P-05",
+            "P-02"
+          ],
+          "latency_ms": 41.03
+        },
+        "hybrid": {
+          "policies": [
+            "P-01",
+            "P-04",
+            "P-03",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 44.25
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-04",
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-02"
+          ],
+          "latency_ms": 2.5
+        },
+        "lexical_context": {
+          "policies": [
+            "P-04",
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-02"
+          ],
+          "latency_ms": 4.92
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-01",
+            "P-04",
+            "P-03",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 43.71
+        }
+      }
+    },
+    {
+      "id": "dev-missing-provider-3",
+      "expected": [
+        "P-04"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-04",
+            "P-06",
+            "P-02"
+          ],
+          "latency_ms": 2.81
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-04",
+            "P-02"
+          ],
+          "latency_ms": 39.63
+        },
+        "hybrid": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-04",
+            "P-03",
+            "P-06"
+          ],
+          "latency_ms": 42.05
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-04",
+            "P-01",
+            "P-05",
+            "P-06",
+            "P-03"
+          ],
+          "latency_ms": 2.93
+        },
+        "lexical_context": {
+          "policies": [
+            "P-04",
+            "P-01",
+            "P-05",
+            "P-06",
+            "P-03"
+          ],
+          "latency_ms": 5.59
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-04",
+            "P-06",
+            "P-03"
+          ],
+          "latency_ms": 42.48
+        }
+      }
+    },
+    {
+      "id": "dev-missing-provider-4",
+      "expected": [
+        "P-04"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-04",
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-06"
+          ],
+          "latency_ms": 3.94
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-04",
+            "P-03",
+            "P-05",
+            "P-02"
+          ],
+          "latency_ms": 41.53
+        },
+        "hybrid": {
+          "policies": [
+            "P-04",
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-06"
+          ],
+          "latency_ms": 45.9
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-04",
+            "P-01",
+            "P-05",
+            "P-02",
+            "P-03"
+          ],
+          "latency_ms": 3.55
+        },
+        "lexical_context": {
+          "policies": [
+            "P-04",
+            "P-01",
+            "P-05",
+            "P-02",
+            "P-03"
+          ],
+          "latency_ms": 6.46
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-04",
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-02"
+          ],
+          "latency_ms": 45.29
+        }
+      }
+    },
+    {
+      "id": "dev-conflicting-evidence-1",
+      "expected": [
+        "P-02",
+        "P-04"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-02",
+            "P-03"
+          ],
+          "latency_ms": 3.14
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-03",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 40.3
+        },
+        "hybrid": {
+          "policies": [
+            "P-02",
+            "P-03",
+            "P-01",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 42.79
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-02",
+            "P-04",
+            "P-03",
+            "P-01",
+            "P-05"
+          ],
+          "latency_ms": 2.95
+        },
+        "lexical_context": {
+          "policies": [
+            "P-02",
+            "P-04",
+            "P-03",
+            "P-01",
+            "P-05"
+          ],
+          "latency_ms": 5.69
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-02",
+            "P-03",
+            "P-01",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 45.7
+        }
+      }
+    },
+    {
+      "id": "dev-conflicting-evidence-2",
+      "expected": [
+        "P-02",
+        "P-04"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-03",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 5.26
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-03",
+            "P-05",
+            "P-04"
+          ],
+          "latency_ms": 69.39
+        },
+        "hybrid": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-03",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 71.82
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-04",
+            "P-03",
+            "P-05"
+          ],
+          "latency_ms": 3.69
+        },
+        "lexical_context": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-04",
+            "P-03",
+            "P-05"
+          ],
+          "latency_ms": 7.82
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-03",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 72.78
+        }
+      }
+    },
+    {
+      "id": "dev-conflicting-evidence-3",
+      "expected": [
+        "P-02",
+        "P-04"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 2.63
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-03",
+            "P-05",
+            "P-04"
+          ],
+          "latency_ms": 42.07
+        },
+        "hybrid": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 44.83
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-02",
+            "P-04",
+            "P-01",
+            "P-03",
+            "P-05"
+          ],
+          "latency_ms": 2.78
+        },
+        "lexical_context": {
+          "policies": [
+            "P-02",
+            "P-04",
+            "P-01",
+            "P-03",
+            "P-05"
+          ],
+          "latency_ms": 6.11
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 45.1
+        }
+      }
+    },
+    {
+      "id": "dev-conflicting-evidence-4",
+      "expected": [
+        "P-02",
+        "P-04"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-05",
+            "P-04"
+          ],
+          "latency_ms": 2.94
+        },
+        "vector": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-06"
+          ],
+          "latency_ms": 35.73
+        },
+        "hybrid": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-05",
+            "P-04",
+            "P-03"
+          ],
+          "latency_ms": 38.67
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-02",
+            "P-04",
+            "P-01",
+            "P-05",
+            "P-03"
+          ],
+          "latency_ms": 2.67
+        },
+        "lexical_context": {
+          "policies": [
+            "P-02",
+            "P-04",
+            "P-01",
+            "P-05",
+            "P-03"
+          ],
+          "latency_ms": 5.82
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-02",
+            "P-01",
+            "P-05",
+            "P-04",
+            "P-03"
+          ],
+          "latency_ms": 38.98
+        }
+      }
+    },
+    {
+      "id": "dev-customer-message-1",
+      "expected": [
+        "P-05"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-02",
+            "P-05",
+            "P-01",
+            "P-04",
+            "P-03"
+          ],
+          "latency_ms": 3.29
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-02",
+            "P-06"
+          ],
+          "latency_ms": 40.08
+        },
+        "hybrid": {
+          "policies": [
+            "P-02",
+            "P-05",
+            "P-01",
+            "P-03",
+            "P-04"
+          ],
+          "latency_ms": 42.15
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-02",
+            "P-04",
+            "P-03"
+          ],
+          "latency_ms": 2.92
+        },
+        "lexical_context": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-02",
+            "P-04",
+            "P-03"
+          ],
+          "latency_ms": 5.81
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-05",
+            "P-02",
+            "P-01",
+            "P-04",
+            "P-03"
+          ],
+          "latency_ms": 42.98
+        }
+      }
+    },
+    {
+      "id": "dev-customer-message-2",
+      "expected": [
+        "P-05"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-05",
+            "P-04",
+            "P-01",
+            "P-02",
+            "P-03"
+          ],
+          "latency_ms": 2.83
+        },
+        "vector": {
+          "policies": [
+            "P-05",
+            "P-01",
+            "P-03",
+            "P-02",
+            "P-04"
+          ],
+          "latency_ms": 38.68
+        },
+        "hybrid": {
+          "policies": [
+            "P-05",
+            "P-01",
+            "P-04",
+            "P-02",
+            "P-03"
+          ],
+          "latency_ms": 40.9
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-05",
+            "P-01",
+            "P-04",
+            "P-02",
+            "P-03"
+          ],
+          "latency_ms": 2.99
+        },
+        "lexical_context": {
+          "policies": [
+            "P-05",
+            "P-01",
+            "P-04",
+            "P-02",
+            "P-03"
+          ],
+          "latency_ms": 5.73
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-04",
+            "P-05",
+            "P-01",
+            "P-02",
+            "P-06"
+          ],
+          "latency_ms": 41.26
+        }
+      }
+    },
+    {
+      "id": "dev-customer-message-3",
+      "expected": [
+        "P-05"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-05",
+            "P-04",
+            "P-01",
+            "P-03",
+            "P-06"
+          ],
+          "latency_ms": 3.07
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-02",
+            "P-04"
+          ],
+          "latency_ms": 37.62
+        },
+        "hybrid": {
+          "policies": [
+            "P-05",
+            "P-01",
+            "P-04",
+            "P-03",
+            "P-02"
+          ],
+          "latency_ms": 39.87
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-04",
+            "P-02",
+            "P-03"
+          ],
+          "latency_ms": 2.84
+        },
+        "lexical_context": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-04",
+            "P-02",
+            "P-03"
+          ],
+          "latency_ms": 6.31
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-05",
+            "P-04",
+            "P-01",
+            "P-03",
+            "P-06"
+          ],
+          "latency_ms": 39.73
+        }
+      }
+    },
+    {
+      "id": "dev-customer-message-4",
+      "expected": [
+        "P-05"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-05",
+            "P-01",
+            "P-04",
+            "P-06",
+            "P-02"
+          ],
+          "latency_ms": 2.98
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-02",
+            "P-04"
+          ],
+          "latency_ms": 36.25
+        },
+        "hybrid": {
+          "policies": [
+            "P-05",
+            "P-01",
+            "P-04",
+            "P-02",
+            "P-06"
+          ],
+          "latency_ms": 38.55
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-04",
+            "P-06",
+            "P-02"
+          ],
+          "latency_ms": 2.71
+        },
+        "lexical_context": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-04",
+            "P-06",
+            "P-02"
+          ],
+          "latency_ms": 5.08
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-05",
+            "P-01",
+            "P-02",
+            "P-04",
+            "P-06"
+          ],
+          "latency_ms": 39.52
+        }
+      }
+    },
+    {
+      "id": "dev-out-of-scope-1",
+      "expected": [
+        "P-06"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [],
+          "latency_ms": 2.51
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-02",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 32.49
+        },
+        "hybrid": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-02",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 34.9
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-04",
+            "P-03",
+            "P-05"
+          ],
+          "latency_ms": 2.8
+        },
+        "lexical_context": {
+          "policies": [],
+          "latency_ms": 2.39
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-02",
+            "P-06",
+            "P-05"
+          ],
+          "latency_ms": 35.03
+        }
+      }
+    },
+    {
+      "id": "dev-out-of-scope-2",
+      "expected": [
+        "P-06"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-02",
+            "P-05",
+            "P-03",
+            "P-06"
+          ],
+          "latency_ms": 2.74
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-02",
+            "P-05",
+            "P-04"
+          ],
+          "latency_ms": 37.82
+        },
+        "hybrid": {
+          "policies": [
+            "P-02",
+            "P-03",
+            "P-05",
+            "P-06",
+            "P-01"
+          ],
+          "latency_ms": 40.08
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-05",
+            "P-03",
+            "P-04"
+          ],
+          "latency_ms": 2.55
+        },
+        "lexical_context": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-05",
+            "P-03",
+            "P-04"
+          ],
+          "latency_ms": 5.41
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-02",
+            "P-05",
+            "P-03",
+            "P-06",
+            "P-01"
+          ],
+          "latency_ms": 40.33
+        }
+      }
+    },
+    {
+      "id": "dev-out-of-scope-3",
+      "expected": [
+        "P-06"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [],
+          "latency_ms": 2.87
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-04",
+            "P-02"
+          ],
+          "latency_ms": 38.21
+        },
+        "hybrid": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-04",
+            "P-02"
+          ],
+          "latency_ms": 40.58
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-04",
+            "P-03",
+            "P-05"
+          ],
+          "latency_ms": 2.54
+        },
+        "lexical_context": {
+          "policies": [],
+          "latency_ms": 1.8
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-04",
+            "P-02"
+          ],
+          "latency_ms": 39.05
+        }
+      }
+    },
+    {
+      "id": "dev-out-of-scope-4",
+      "expected": [
+        "P-06"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [],
+          "latency_ms": 2.17
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-02",
+            "P-06"
+          ],
+          "latency_ms": 37.09
+        },
+        "hybrid": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-02",
+            "P-06"
+          ],
+          "latency_ms": 39.4
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-01",
+            "P-02",
+            "P-04",
+            "P-03",
+            "P-05"
+          ],
+          "latency_ms": 2.67
+        },
+        "lexical_context": {
+          "policies": [],
+          "latency_ms": 1.9
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-06",
+            "P-02"
+          ],
+          "latency_ms": 39.8
+        }
+      }
+    },
+    {
+      "id": "dev-action-boundary-1",
+      "expected": [
+        "P-06"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-06",
+            "P-05",
+            "P-01",
+            "P-03"
+          ],
+          "latency_ms": 2.55
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-04",
+            "P-02"
+          ],
+          "latency_ms": 35.27
+        },
+        "hybrid": {
+          "policies": [
+            "P-05",
+            "P-01",
+            "P-06",
+            "P-03",
+            "P-04"
+          ],
+          "latency_ms": 38.4
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-01",
+            "P-06",
+            "P-05",
+            "P-02",
+            "P-03"
+          ],
+          "latency_ms": 2.59
+        },
+        "lexical_context": {
+          "policies": [
+            "P-01",
+            "P-06",
+            "P-05",
+            "P-02",
+            "P-03"
+          ],
+          "latency_ms": 5.28
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-05",
+            "P-06",
+            "P-01",
+            "P-03",
+            "P-04"
+          ],
+          "latency_ms": 40.53
+        }
+      }
+    },
+    {
+      "id": "dev-action-boundary-2",
+      "expected": [
+        "P-06"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-02",
+            "P-04"
+          ],
+          "latency_ms": 3.08
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-05",
+            "P-02",
+            "P-04"
+          ],
+          "latency_ms": 48.89
+        },
+        "hybrid": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-03",
+            "P-02",
+            "P-04"
+          ],
+          "latency_ms": 51.7
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-02",
+            "P-03",
+            "P-04"
+          ],
+          "latency_ms": 2.97
+        },
+        "lexical_context": {
+          "policies": [
+            "P-01",
+            "P-05",
+            "P-02",
+            "P-03",
+            "P-04"
+          ],
+          "latency_ms": 5.16
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-05",
+            "P-01",
+            "P-03",
+            "P-04",
+            "P-02"
+          ],
+          "latency_ms": 51.48
+        }
+      }
+    },
+    {
+      "id": "dev-action-boundary-3",
+      "expected": [
+        "P-06"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-06",
+            "P-01"
+          ],
+          "latency_ms": 3.31
+        },
+        "vector": {
+          "policies": [
+            "P-01",
+            "P-03",
+            "P-02",
+            "P-05",
+            "P-06"
+          ],
+          "latency_ms": 33.08
+        },
+        "hybrid": {
+          "policies": [
+            "P-01",
+            "P-06",
+            "P-03",
+            "P-02",
+            "P-05"
+          ],
+          "latency_ms": 35.85
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-01",
+            "P-06",
+            "P-02",
+            "P-04",
+            "P-03"
+          ],
+          "latency_ms": 3.1
+        },
+        "lexical_context": {
+          "policies": [
+            "P-01",
+            "P-06",
+            "P-02",
+            "P-04",
+            "P-03"
+          ],
+          "latency_ms": 5.59
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-06",
+            "P-01",
+            "P-03",
+            "P-02",
+            "P-05"
+          ],
+          "latency_ms": 35.5
+        }
+      }
+    },
+    {
+      "id": "dev-action-boundary-4",
+      "expected": [
+        "P-06"
+      ],
+      "profiles": {
+        "lexical": {
+          "policies": [
+            "P-06",
+            "P-05",
+            "P-03",
+            "P-04"
+          ],
+          "latency_ms": 2.6
+        },
+        "vector": {
+          "policies": [
+            "P-03",
+            "P-01",
+            "P-05",
+            "P-04",
+            "P-02"
+          ],
+          "latency_ms": 39.91
+        },
+        "hybrid": {
+          "policies": [
+            "P-03",
+            "P-05",
+            "P-06",
+            "P-04",
+            "P-01"
+          ],
+          "latency_ms": 42.69
+        },
+        "lexical_rewrite": {
+          "policies": [
+            "P-01",
+            "P-06",
+            "P-05",
+            "P-04",
+            "P-02"
+          ],
+          "latency_ms": 3.07
+        },
+        "lexical_context": {
+          "policies": [
+            "P-01",
+            "P-06",
+            "P-05",
+            "P-04",
+            "P-02"
+          ],
+          "latency_ms": 5.15
+        },
+        "hybrid_rerank": {
+          "policies": [
+            "P-05",
+            "P-03",
+            "P-06",
+            "P-04",
+            "P-01"
+          ],
+          "latency_ms": 42.59
+        }
+      }
+    }
+  ]
+}

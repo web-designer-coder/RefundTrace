@@ -1,0 +1,22 @@
+@font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Mono;src:url(fonts/geist-mono.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#eef5ff;--mute:#a1b3ca;--cyan:#66dcff;--line:#203146;--bg:#060e1b;--mono:Mono,Consolas,monospace;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+button,select,textarea,input{font:inherit;color:inherit}
+button,a{color:inherit;cursor:pointer}
+button{border:0;padding:0;background:none}
+a{text-decoration:none}
+button:disabled{opacity:.52;cursor:not-allowed}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #53d5ff;outline-offset:4px}
+.brand,.primary,.small-btn,.secondary{display:inline-flex;gap:11px;align-items:center;justify-content:center;white-space:nowrap}
+.brand{font-size:21px;letter-spacing:-.75px;font-weight:650;line-height:1}
+.primary,.secondary,.small-btn{font-size:15px;letter-spacing:-.2px;line-height:1.3;font-weight:550;border-radius:9px;min-height:50px;padding:0 22px}
+.primary{background:#2164ee;color:white;box-shadow:inset 0 1px 0 #ffffff47,0 4px 24px #115af335}
+.primary:hover:not(:disabled){background:#3175ff}
+.small-btn,.secondary{border:1px solid #374860;background:#11213870}
+.small-btn:hover,.secondary:hover{background:#1b2d48}
+.small-btn{padding:0 16px;min-height:40px;font-size:14px}
+.small-btn svg{transform:rotate(-45deg)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

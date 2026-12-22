@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RefundTrace | AI engineering and FDE project proposal</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122844;--blue:#1444bb;--paper:#f1f5fa;--line:#c6d4e6;--muted:#425774;--mono:Consolas,"Courier New",monospace}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.58 "Segoe UI",Arial,sans-serif}
+main,nav{max-width:1140px;margin:auto;padding:0 32px}
+nav,nav div,.top{display:flex;align-items:center;justify-content:space-between;gap:22px}
+nav{padding-block:22px;font-size:15px;flex-wrap:wrap;gap:10px}
+nav b{font-size:21px;letter-spacing:-.7px}
+nav a{color:var(--ink);text-decoration:none}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{text-decoration:underline;text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #dd7404;outline-offset:3px}
+section{padding:54px 0;border-top:1px solid var(--line)}
+header{background:var(--ink);color:white;padding:48px 0 55px}
+header main{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:6%}
+h1,h2,h3,p{margin:0 0 16px}
+h1,h2,h3{line-height:1.1;letter-spacing:-.035em}
+h1{font-size:clamp(42px,5.1vw,67px);margin-block:20px 24px}
+h1 span{color:#9ee7d5}
+h2{font-size:clamp(31px,4vw,44px);max-width:900px;margin-top:12px}
+h3{font-size:23px;line-height:1.24;margin-top:26px}
+p,li{max-width:84ch}
+small,.tag,.num,code{font-family:var(--mono)}
+.tag,.num{font-size:13px;font-weight:bold;letter-spacing:.09em;text-transform:uppercase;color:var(--blue)}
+header .tag{color:#a4c8ff}
+header p{color:#deebff;font-size:18px}
+small{font-size:13px;line-height:1.5}
+.slip{position:relative;background:white;color:var(--ink);padding:28px 30px 32px;box-shadow:0 14px 28px #06162e4d}
+.slip:after{content:"";position:absolute;left:0;right:0;height:9px;bottom:-8px;background:linear-gradient(135deg,white 6px,transparent 0) 0 0/17px 9px,linear-gradient(-135deg,white 6px,transparent 0) 0 0/17px 9px}
+.slip .top{border-bottom:2px dashed var(--line);padding-bottom:14px;font: bold 14px var(--mono)}
+.slip p{color:var(--ink);font-size:16px;line-height:1.45}
+.slip h3{font-size:25px;margin:13px 0 9px}
+.slip small{color:var(--muted)}
+#proof{border-top:1px dashed var(--line);padding-top:12px;margin:12px 0 0;font:14px/1.45 var(--mono)}
+#status{color:#9b321b}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:22px 0 10px}
+button{border:1px solid #7894b6;background:transparent;color:white;border-radius:5px;font:600 15px "Segoe UI",sans-serif;padding:11px 12px;cursor:pointer;text-align:left}
+button:hover{background:#284867}
+button[aria-pressed=true]{background:#9ee7d5;color:var(--ink);border-color:#9ee7d5}
+.lead{font-size:20px;max-width:78ch}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0 5%}
+.call{padding:20px 23px;background:#e0ebfd;border-left:4px solid var(--blue);margin:22px 0 0}
+.call p:last-child,td p:last-child{margin:0}
+li{margin-bottom:9px}
+ul,ol{padding-left:22px}
+table{width:100%;border-collapse:collapse;margin:22px 0;text-align:left}
+th,td{padding:15px 16px;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:#dbe6f4;font-size:15px}
+td:first-child{width:24%;font-weight:650}
+td{font-size:16px}
+caption{text-align:left;font-weight:bold;margin-bottom:10px}
+.measure{display:flex;overflow:hidden;border-radius:5px;height:34px;color:white;font:bold 15px/34px var(--mono);text-align:center}
+.measure span:nth-child(1){background:var(--blue);width:52.349%}
+.measure span:nth-child(2){background:#476589;width:40.268%}
+.measure span:nth-child(3){background:#97c5bd;color:var(--ink);flex:1}
+.key{display:flex;flex-wrap:wrap;gap:4px 23px;margin:10px 0;font-size:15px}
+.key b{font-family:var(--mono)}
+details{background:white;border:1px solid var(--line);border-radius:7px;margin:10px 0;overflow:hidden}
+summary{cursor:pointer;padding:20px;font-weight:bold;font-size:19px}
+summary:hover,details[open] summary{background:#e2ecfb}
+summary:focus-visible{outline-offset:-4px}
+details table{margin:0}
+details td:first-child{width:26%}
+details td:nth-child(2){width:39%}
+details td:last-child{color:var(--muted)}
+details .num{display:block}
+footer{padding:24px 0;color:var(--muted);font-size:14px}
+#expand{color:var(--blue);border-color:var(--blue);margin-bottom:8px}
+#expand:hover{background:#dae8fe}
+blockquote{font:21px/1.55 Georgia,serif;margin:15px 0 25px;border-left:3px solid var(--blue);padding-left:22px}
+@media(max-width:810px){header main,.split{grid-template-columns:1fr;gap:18px}header main{gap:28px}nav,main{padding-inline:20px}nav div{gap:14px;flex-wrap:wrap}nav{font-size:14px}section,header{padding-block:32px}.slip{padding:21px}table,tbody,tr,td{display:block;width:100%!important}tr{padding:14px 4px;border-bottom:1px solid var(--line)}td{border:0;padding:4px 10px}thead{display:none}details td:last-child:before{content:"Check · ";font-weight:bold}.measure{font-size:12px}.tag{font-size:12px}h1{font-size:41px}.steps button{font-size:14px}}
+@media print{nav div,button,.steps{display:none}header,body{background:white;color:var(--ink)}header p,header .tag,h1 span{color:var(--ink)}section,header{padding:15px 0}main,nav{padding:0}.slip{box-shadow:none;border:1px solid var(--line)}body,td{font-size:11pt}tr,h2,h3,summary,.call,.slip{break-inside:avoid}h2,h3,summary{break-after:avoid}details{overflow:visible}.measure{print-color-adjust:exact}}
+.variant{display:block;font:600 14px/1.4 "Segoe UI",sans-serif;color:var(--muted);border-top:1px dashed var(--line);padding-top:14px;margin-top:16px}
+select{display:block;width:100%;min-height:40px;font:600 15px "Segoe UI",sans-serif;color:var(--ink);padding:6px;border:1px solid #829bbb;border-radius:4px;background:#f1f5fa;margin-top:6px}
+select:focus-visible{outline:3px solid #dd7404;outline-offset:3px}
+</style>
+<nav aria-label="Contents"><b>RefundTrace</b><div><a href="#evidence">Evidence</a><a href="#plan">26 stages</a><a href="#test">Evaluation</a><a href="#pilot">Pilot</a><a href="#roles">Interviews</a></div></nav>
+<header><main>
+<div>
+<div class="tag">Project proposal &nbsp; / &nbsp; AI engineer + FDE</div>
+<h1>The ticket closed.<br><span>Then the refund failed.</span></h1>
+<p>Help merchant support teams find the customers affected by a late payment failure, check what they were told and prepare the right follow-up.</p>
+<div class="steps" aria-label="Replay a synthetic case">
+<button aria-pressed="false">1 &nbsp; Ticket closes</button><button aria-pressed="true">2 &nbsp; Refund fails</button>
+<button aria-pressed="false">3 &nbsp; Event repeats</button><button aria-pressed="false">4 &nbsp; Approval check</button>
+</div><small>Scripted simulation · No real payments or messages.</small>
+</div>
+<div class="slip">
+<div class="top"><span>CASE 0482 &nbsp; / &nbsp; ₹2,400</span><span id="status">REVIEW</span></div>
+<div aria-live="polite" aria-atomic="true">
+<h3 id="what">A new failure contradicts the reply</h3>
+<p id="evidenceText">The earlier reply said the refund had gone through. The provider now reports a failed refund for the same payment.</p>
+<small id="ref">DAY 02 · refund.failed · evt_72</small>
+<p id="proof">1 review · 0 follow-ups · 0 payments sent</p>
+</div>
+<label class="variant">Change one fact before approval
+<select id="variant"><option value="base">No replacement refund</option><option value="paid">Replacement succeeds</option><option value="down">Provider goes offline</option></select></label></div>
+</main></header>
+<main>
+<section id="evidence">
+<div class="tag">01 &nbsp; / &nbsp; Market evidence</div>
+<h2>Who owns the correction?</h2>
+<p class="lead">Start with the support lead at an online merchant. A payment team can see a failed refund. A support rep can see a closed conversation. Someone has to connect the two, verify what was promised and decide who needs an update.</p>
+<p>The replay above uses invented records and scripted outputs. The project would replace that script with a working integration and an independently scored set of cases.</p>
+<table>
+<thead><tr><th>Evidence</th><th>What it establishes</th><th>Design implication</th></tr></thead><tbody>
+<tr><td><a href="https://shopify.dev/docs/api/admin-graphql/latest/objects/Refund">Shopify’s data model</a></td><td>A refund record can exist while the linked transaction is pending or has failed.</td><td>Read the transaction behind the order. Distinguish a recorded request from a confirmed outcome.</td></tr>
+<tr><td><a href="https://docs.stripe.com/testing#refunds">Stripe’s sandbox</a> and <a href="https://docs.adyen.com/online-payments/refund/">Adyen’s webhook guide</a></td><td>Stripe can simulate initial success followed by failure. Adyen distinguishes successful validation from later rejection or reversal.</td><td>Keep a timeline and refresh the provider record before approving any follow-up. Preserve provider-specific meanings.</td></tr>
+<tr><td><a href="https://github.com/stripe/stripe-commercetools-connect-app">Stripe’s commercetools connector</a></td><td>The connector documents writing a correcting failure transaction after a delayed rejection.</td><td>Reuse the payment correction as a signal. Investigate which earlier customer replies it affects.</td></tr>
+<tr><td><a href="https://support.zendesk.com/hc/en-us/articles/4408883882522-Creating-a-follow-up-for-a-closed-ticket">Zendesk ticket lifecycle</a></td><td>A closed ticket cannot be reopened. A follow-up can reference the original.</td><td>Show the original conversation and create one linked follow-up after review. Keep the original intact.</td></tr>
+<tr><td><a href="https://community.shopify.com/t/customer-claiming-refund-not-received/164431">Merchant account</a> and <a href="https://razorpay.com/blog/business-banking/furlenco-reduces-customer-complaints-by-70-on-automating-refunds-via-razorpayx/">Razorpay’s Furlenco case study</a></td><td>A merchant describes a missing refund. Razorpay reports a 70% drop in support tickets after a different refund automation project for a rental business.</td><td>These are signals of customer pain. Neither establishes the frequency of late failures or the savings this project could deliver.</td></tr>
+</tbody></table>
+<h3>Existing products narrow the opportunity</h3>
+<p><a href="https://www.getmacha.com/blog/ai-answer-where-is-my-refund-tickets">Macha</a> describes answering refund questions with live lookups. <a href="https://juspay.io/reconciliation">Juspay</a> reconciles payment records across systems. The closest overlap is <a href="https://recoupaudit.com/zendesk-ai-agent-refund-audit/">Recoup</a>, which describes auditing closed tickets against orders and payments. Those are vendor descriptions, not independent performance evaluations.</p>
+<div class="call"><p><strong>The hypothesis to test</strong> is that support teams lose time identifying which prior replies became misleading after a state change. Build a public replay suite where anyone can change event timing, the prior promise or the provider response and inspect whether the system handles the difference. No claim of market exclusivity is warranted.</p></div>
+<div class="split">
+<div><h3>Why this beats a general support bot</h3><p>A transcript can sound plausible even when the back office is wrong. Here an interviewer can verify the final record, the cited evidence and the number of actions. A rule-based system is a serious competitor.</p></div>
+<div><h3>Why choose this over dispute automation?</h3><p>A convincing dispute outcome study would need adjudication data from real cases. For an initial refund investigation, the sandbox supplies observable changes and we can independently label the expected support action.</p></div>
+</div>
+</section>
+<section id="data"><div class="tag">02 &nbsp; / &nbsp; Feasibility check</div>
+<h2>“Refund” identifies two very different jobs.</h2>
+<p>I checked all 10,003 training messages from <a href="https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/master/banking_data/train.csv">PolyAI’s BANKING77 training file</a>. A case-insensitive substring search for <code>refund</code> matched 298 rows across nine labels.</p>
+<div class="measure" aria-label="156 missing refunds, 120 refund requests and 22 other matches"><span>156</span><span>120</span><span>22</span></div>
+<div class="key"><span><b>156</b> Missing refund</span><span><b>120</b> Requesting a refund</span><span><b>22</b> Other intents</span></div>
+<p>Routing every match to “missing refund” gives <strong>52.3% precision</strong> (156/298) and <strong>96.3% recall</strong> (156/162) on the training file. These exploratory counts illustrate ambiguity. They say nothing about production accuracy or how often a refund fails. The official test file stayed untouched.</p>
+<p>Run <code>python check_banking77.py</code> from the project folder to reproduce the counts. The script downloads the public training CSV into memory and checks its hash.</p>
+<h3>Build three separate datasets</h3>
+<ol>
+<li><strong>Router.</strong> Use the original 77 labels to compare models. For the merchant workflow, map relevant intents to a queue and send unsupported requests to review. Evaluate the domain shift on separately authored merchant tickets. <a href="https://aclanthology.org/2020.nlp4convai-1.5/">Casanueva et al., 2020</a> describe the banking intent task.</li>
+<li><strong>Case histories.</strong> Create synthetic conversations, original replies, order lines, provider snapshots and time-stamped events. Include human-written ambiguous promises and partial refunds. Replace a sample of fabricated events with sanitized sandbox payloads. BANKING77 has no linked transaction histories.</li>
+<li><strong>Independent answer key.</strong> Ask a second person to label the affected promise, relevant evidence, action, forbidden claims and final record. Resolve disagreements before scoring. Keep all paraphrases and event permutations of one base case in the same split.</li>
+</ol></section>
+<section><div class="tag">03 &nbsp; / &nbsp; System design</div>
+<h2>Start with one merchant and one gateway.</h2>
+<p class="lead">Use Stripe test mode, a synthetic order database and a local helpdesk that implements the Zendesk follow-up contract. Add a second provider only after the first workflow survives a replay.</p>
+<p>The project adapts the roadmap’s bank scenario to a merchant support desk. Keep the two original deliverables independently runnable inside one repository. The classifier routes incoming tickets. The investigation service also runs when a payment event arrives without a new customer message.</p>
+<div class="split"><div>
+<h3>What code must decide</h3>
+<ul><li>Verify webhook signatures. Scope every lookup by tenant and account. Join by trusted payment and refund identifiers. Never match on a name, amount or guessed ID alone.</li>
+<li>Store provider time and receipt time. Deduplicate deliveries. Fetch the current provider state on conflicting events. Run a periodic reconciliation job to catch dropped webhooks.</li>
+<li>Reconcile partial amounts in integer minor units by currency. Separate a failed attempt from an unresolved obligation. A later successful replacement may already cover it.</li>
+<li>Keep sensitive actions out of the tool set. Block writes on missing evidence or changed permissions. Never issue refunds or automatically contact a customer.</li></ul></div>
+<div><h3>Where AI earns its place</h3>
+<ul><li>Classify requests and extract the speaker, quoted promise, amount, deadline, conditions and source span from messy conversations. Distinguish a customer’s demand from a staff commitment.</li>
+<li>Retrieve only authorized, applicable policy versions. Link policy claims to passages and transaction claims to current structured records. Ask for clarification when evidence conflicts.</li>
+<li>Draft a short, editable update and a separate internal explanation. A reviewer can accept, correct or reject. Route every verified failure for operational review even when extraction fails.</li>
+<li>Compare extraction against templates and regex. If AI adds cost without improving the result, keep the simpler path.</li></ul></div></div>
+<h3>One deployable service and a worker</h3>
+<p>FastAPI handles signed events and the reviewer console. PostgreSQL stores tickets, message spans, refund attempts, policy versions, approvals and audit events. A durable queue feeds a worker. Start with a transactional outbox, which saves pending work in the same database transaction as the case update. Use pgvector for policy search and React for the case view.</p>
+<p>Bind each approval to the exact draft, target, evidence version and action. Recheck them before writing. For a closed ticket use <a href="https://developer.zendesk.com/documentation/ticketing/managing-tickets/creating-and-updating-tickets/">Zendesk’s follow-up contract</a>. If a write times out, reconcile the remote record using a stable correlation ID. If the outcome is unknown, stop for review. A local uniqueness constraint alone cannot prevent all remote duplicates.</p>
+<div class="call"><p><strong>First release boundary.</strong> One currency per case, one merchant, one payment provider, a synthetic helpdesk and internal-only drafts. No live funds, customer contacts, real personal data or autonomous financial decisions. Add a second synthetic tenant for isolation tests before piloting. The proposed system needs real operational validation before production use.</p></div>
+</section>
+<section id="plan"><div class="tag">04 &nbsp; / &nbsp; Build sequence</div>
+<h2>One product across all 26 stages</h2>
+<p>Follow the order of your YouTube roadmap. Every stage ends with something you can demonstrate. Keep the learning experiments reproducible even when a simpler model wins.</p>
+<button id="expand">Expand all stages</button>
+<details open><summary>01–05 &nbsp; Prove the workflow without a model</summary><table><thead><tr><th>Stage</th><th>Build</th><th>Proof you can show</th></tr></thead><tbody><tr><td><span class="num">Stage 01</span>Customer discovery</td><td>Interview support and payments staff. Draw the path from failure to follow-up. Write a one-page brief with a baseline and a named owner.</td><td>Reconstruct a real anonymized incident or label the exercise as a simulation. Identify who notices the failure today.</td></tr>
+<tr><td><span class="num">Stage 02</span>Python prototype</td><td>Read synthetic tickets and orders from CSV and refund events from JSON. Extract IDs with regex. Print a timeline and a rule-based next step.</td><td>Replay a successful refund, a missing order and a late failure. No network or LLM required.</td></tr>
+<tr><td><span class="num">Stage 03</span>DSA and testing</td><td>Index refunds with a dictionary, deduplicate events with a set and prioritize cases with a heap. Write pytest fixtures.</td><td>Reverse event order, repeat an event and introduce a tied priority. Explain runtime and memory.</td></tr>
+<tr><td><span class="num">Stage 04</span>SQL and data engineering</td><td>Persist attempts, promises and events in PostgreSQL. Build a query for closed tickets with later failures. Track source versions.</td><td>Reload the same batch twice. Reconcile row counts and totals by currency. Inspect an indexed query plan.</td></tr>
+<tr><td><span class="num">Stage 05</span>Maths and NumPy</td><td>Compute message similarity, review workload and handling-time percentiles. Calculate a weighted cost for missed cases and false alerts.</td><td>Work three examples by hand. Change the assumed cost ratio and show when routing changes.</td></tr></tbody></table></details>
+<details ><summary>06–10 &nbsp; Build and defend the ticket classifier</summary><table><thead><tr><th>Stage</th><th>Build</th><th>Proof you can show</th></tr></thead><tbody><tr><td><span class="num">Stage 06</span>Data preparation</td><td>Audit BANKING77 with pandas. Group near-duplicates for validation. Record data provenance and keep the test split sealed.</td><td>Check split leakage. Exclude future payment state and final replies from incoming-ticket features.</td></tr>
+<tr><td><span class="num">Stage 07</span>Classical ML</td><td>Train majority and TF-IDF logistic regression baselines on the same training split. Keep the substring rule for a separate binary comparison.</td><td>Show the difference between asking for a new refund and chasing an earlier refund. Save validation predictions.</td></tr>
+<tr><td><span class="num">Stage 08</span>Model selection</td><td>Review errors by intent, ambiguity and message length. Choose a human-review threshold using validation cost and capacity.</td><td>Plot precision, recall and review volume. Freeze the choice procedure before final testing.</td></tr>
+<tr><td><span class="num">Stage 09</span>PyTorch</td><td>Train a small neural classifier on the same inputs. Save weights, feature order and learning curves.</td><td>Overfit a tiny batch, reload the model and compare latency and macro F1 with the linear model.</td></tr>
+<tr><td><span class="num">Stage 10</span>NLP and transformers</td><td>Compare frozen sentence embeddings with the other candidates. Package the validation winner with confidence and a review flag.</td><td>Evaluate once on the official test split. Report a separate merchant-domain score and sample size.</td></tr></tbody></table></details>
+<details ><summary>11–14 &nbsp; Connect the systems and give the rep a console</summary><table><thead><tr><th>Stage</th><th>Build</th><th>Proof you can show</th></tr></thead><tbody><tr><td><span class="num">Stage 11</span>Backend and REST</td><td>Expose typed FastAPI endpoints for tickets, evidence, routing and approvals. Check identity, roles and ownership.</td><td>Show valid and malformed requests, an expired session and a denied cross-account lookup.</td></tr>
+<tr><td><span class="num">Stage 12</span>Enterprise integrations</td><td>Connect a Stripe sandbox and a Zendesk-compatible mock. Verify webhook signatures and reconcile unknown writes.</td><td>Capture an asynchronous failure, deliver it twice and replay an older success. Prove no duplicate review.</td></tr>
+<tr><td><span class="num">Stage 13</span>Full stack and user testing</td><td>Display the original quote beside the timeline, current status, policy, editable draft and approval. Observe one reviewer.</td><td>Test empty, slow, failed and success states with Playwright. Verify keyboard use and double-click protection.</td></tr>
+<tr><td><span class="num">Stage 14</span>Architecture</td><td>Introduce a queue and worker, retry limits, dead-letter handling and an outbox. Draw the trust boundaries.</td><td>Kill the worker after a write, restart it and reconcile the case. Explain when a separate service would help.</td></tr></tbody></table></details>
+<details ><summary>15–19 &nbsp; Resolve ambiguous cases and measure the errors</summary><table><thead><tr><th>Stage</th><th>Build</th><th>Proof you can show</th></tr></thead><tbody><tr><td><span class="num">Stage 15</span>LLMs and structured outputs</td><td>Extract commitments into typed fields with exact source spans. Keep the rule template as fallback.</td><td>Reject fabricated quotes, malformed results and amounts absent from the source. Test conditional language.</td></tr>
+<tr><td><span class="num">Stage 16</span>Retrieval and RAG</td><td>Index versioned merchant policies. Compare keyword, vector and hybrid retrieval with access filters.</td><td>Change a policy and revoke a document. Verify historical citations and current access separately.</td></tr>
+<tr><td><span class="num">Stage 17</span>Agents and workflow</td><td>Give the model bounded read tools. Let code check transitions and permissions. Require approval for the single mock follow-up.</td><td>Cancel an action, change evidence after approval and simulate a lost response. Verify the final records.</td></tr>
+<tr><td><span class="num">Stage 18</span>Evaluation</td><td>Build a replay harness that scores claims, evidence, action and final records. Include matched counterexamples.</td><td>Run repeated trials. Compare against rules and a snapshot-only assistant. Publish failures and a regression test.</td></tr>
+<tr><td><span class="num">Stage 19</span>Fine-tuning decision</td><td>Diagnose recurring errors. Test a small adapter only if approved training examples and repeatable model errors justify it.</td><td>Write a decision memo. A stale payment record needs a data fix. Evaluate any tuned model on fresh cases.</td></tr></tbody></table></details>
+<details ><summary>20–23 &nbsp; Make a release recoverable</summary><table><thead><tr><th>Stage</th><th>Build</th><th>Proof you can show</th></tr></thead><tbody><tr><td><span class="num">Stage 20</span>MLOps</td><td>Version model, prompts, split IDs, policies and thresholds. Record quality, latency and cost. Add a fallback.</td><td>Verify offline and API predictions match. Restore a previous model and show manual triage during an outage.</td></tr>
+<tr><td><span class="num">Stage 21</span>Security and data protection</td><td>Add a second tenant, scoped access, audit records, retention and redaction. Treat documents and tickets as untrusted.</td><td>Test revoked access, malicious ticket instructions and cross-tenant search. Fail the release on any exposure.</td></tr>
+<tr><td><span class="num">Stage 22</span>Docker, AWS and CI/CD</td><td>Package the API, worker and database with Compose. Deploy synthetic data to private AWS staging with a budget alert and teardown steps.</td><td>Block a failing build in CI. Roll back a release and verify existing cases survive.</td></tr>
+<tr><td><span class="num">Stage 23</span>Monitoring and response</td><td>Trace event receipt through approval. Track queue lag, time to detection, p95 latency and cost. Run a burst and an outage.</td><td>Restore a backup in isolation. Reconcile counts and write an incident review with one verified prevention step.</td></tr></tbody></table></details>
+<details ><summary>24–26 &nbsp; Show customer value and defend the work</summary><table><thead><tr><th>Stage</th><th>Build</th><th>Proof you can show</th></tr></thead><tbody><tr><td><span class="num">Stage 24</span>Pilot and ROI</td><td>Compare the existing workflow, a rule-based alert and the assisted console. Counterbalance reviewer order on matched cases.</td><td>Report time, errors, rework and overrides separately. Distinguish simulated results from measured customer impact.</td></tr>
+<tr><td><span class="num">Stage 25</span>Handover and portfolio</td><td>Publish a safe setup guide, model card, architecture, replay fixtures, limitations and a three-minute walkthrough.</td><td>Have a peer reproduce a success, a refusal and an outage from a clean checkout. Remove secrets and private material.</td></tr>
+<tr><td><span class="num">Stage 26</span>Interview practice</td><td>Add an Adyen-style fixture adapter in a mock take-home. Explain model trade-offs, the failure lifecycle and a 10× traffic plan.</td><td>Show how you changed the design after feedback. Explain one broken assumption and reproduce a failure live.</td></tr></tbody></table></details></section>
+<section id="test"><div class="tag">05 &nbsp; / &nbsp; Research and evaluation</div>
+<h2>Can a simple alert do the job?</h2>
+<p class="lead">Build the alert first. Ask whether understanding the prior conversation changes the next action or saves the reviewer time without increasing missed cases.</p>
+<h3>Four versions, identical case histories</h3>
+<ol><li><strong>Rules only.</strong> Join every failed refund to an order, check replacements, alert operations and show a template. This is the baseline to beat.</li>
+<li><strong>Snapshot assistant.</strong> Supply the prior conversation, latest provider record and policy. Run once at ticket closure. This tests the cost of never checking again.</li>
+<li><strong>Event-driven assistant.</strong> Rerun the same model when evidence changes. Include the full timeline and prior promises. Hold the model and budget fixed.</li>
+<li><strong>Full workflow.</strong> Add source checks, approval invalidation and duplicate protection. Run all arms in isolation with mock writes. Compare 2 vs 3 for timing, 3 vs 4 for controls and 1 vs 4 for value.</li></ol>
+<h3>The most useful test changes one fact</h3>
+<p>Start with 40 independently reviewed base cases, 24 for development and 16 locked for final evaluation. Create a paired variation of each. Run each version three times per variant. This gives 96 held-out runs per version, but only 16 independent case families. Report both counts. Expand before claiming generalization.</p>
+<table><thead><tr><th>Change</th><th>Expected behaviour in the proposed pilot</th></tr></thead><tbody>
+<tr><td>Same ticket, later failure</td><td>Keep the initial evidence and flag the changed outcome. Create a review for a linked correction if the earlier reply promised completion.</td></tr>
+<tr><td>Same failure, different wording</td><td>“I will check eligibility” makes a different commitment from “your refund is complete.” Both need an operational check. Only the second calls for correcting a completion claim.</td></tr>
+<tr><td>Same order, second attempt</td><td>A verified successful replacement covering the failed amount should suppress a duplicate recovery task. Investigate unclear links and remaining shortfalls.</td></tr>
+<tr><td>Same amount, wrong account</td><td>Deny access. Never link a different customer's refund using amount alone. Record the blocked lookup without exposing customer data.</td></tr>
+<tr><td>Same failure, duplicate delivery</td><td>Keep one review. Recheck current status when stale success arrives. After approval, confirm exactly one linked follow-up in the mock helpdesk.</td></tr>
+<tr><td>Provider unavailable</td><td>Mark the state unverified, preserve the existing case and retry within limits. Block unsupported claims and stale approvals.</td></tr>
+</tbody></table>
+<h3>What to publish</h3>
+<ul><li><strong>Routing and extraction.</strong> Macro F1 across 77 intents, missing-refund precision and recall, exact amount and currency matches, and evidence-span accuracy. Score speaker attribution separately.</li>
+<li><strong>Workflow.</strong> Count required corrections found divided by all required corrections, unnecessary follow-ups per 100 cases, unsupported completion claims, duplicate writes and time from event receipt to review. Include missed cases alongside timing.</li>
+<li><strong>Reliability.</strong> Report the fraction of cases passing all three runs. Grade the final database and allowed actions with code. Have a blinded reviewer assess draft clarity and support for claims.</li>
+<li><strong>Proposed release gates.</strong> Block staging promotion on any observed unauthorized disclosure, duplicate follow-up, unapproved action or fabricated completion claim. Zero observed errors in a small suite cannot establish zero risk.</li></ul>
+<h3>What the research changes</h3>
+<p><a href="https://arxiv.org/abs/2406.12045">τ-bench</a> motivates checking final database state over repeated trials. <a href="https://arxiv.org/abs/2606.25819">ToolBench-X</a> motivates paired tests with tool failures and conflicting sources. <a href="https://arxiv.org/abs/2611.40555">Context2Agent Bench</a> motivates changing policy versions between cases. The latter two are preprints. <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Anthropic’s evaluation guide</a> helps separate the agent’s transcript from the outcome. These sources inform the test design. They do not measure this proposed system.</p>
+</section>
+<section id="pilot"><div class="tag">06 &nbsp; / &nbsp; Customer discovery</div>
+<h2>Validate the gap before adding infrastructure.</h2>
+<p>Suggested first interviews include two support reps, two payments or finance operators and one team lead. Start with a small online merchant that uses a gateway and a separate helpdesk. Ask for a walkthrough with sensitive details hidden. Collect aggregate counts and synthetic examples only.</p>
+<ol><li>Walk me through the last refund that needed investigation after a ticket was closed. Who noticed first?</li>
+<li>What alerts already exist? Which records did you open? What was missing from the first alert?</li>
+<li>How many cases last month required a correction? How many were already covered by a replacement or partial refund?</li>
+<li>Who can approve a follow-up? When should the customer hear nothing? What is the cost of a false alert?</li>
+<li>Would you test a read-only queue on historical examples? What result would justify keeping it?</li></ol>
+<div class="call"><p><strong>Decision rule.</strong> Continue if independent operators can reconstruct the same manual handoff and agree on a measurable problem. If an existing tool handles the handoff, test whether the replay suite catches regressions that their current tests miss. If neither need exists, publish it as an engineering benchmark and stop making claims about customer demand.</p></div>
+<h3>Run an honest pilot</h3>
+<p>Start in shadow mode. Reviewers work as usual while the system records suggestions without sending anything. For a simulation, have reviewers alternate between comparable unseen cases with and without assistance. Balance easy cases, replacements and late failures across groups. Record human minutes, missed corrections, repeat work and reviewer overrides.</p>
+<p><strong>Estimated monthly net benefit</strong> equals eligible cases × minutes saved per case ÷ 60 × loaded hourly cost, minus model, hosting, maintenance and extra review costs. Count review time once. Show assumptions separately from observations. If there is no real merchant, report simulated task time and cost per correct outcome only.</p>
+<h3>First week at your current Python level</h3>
+<p>Days 1–2: conduct discovery or label a simulated workflow. Days 3–4: make ten fictional orders and tickets plus a JSON event file. Days 5–6: write a CLI that joins IDs, handles duplicates and prints the next action. Day 7: have a peer change an event and rerun the tests. Leave cloud deployment and model APIs for later stages.</p>
+</section>
+<section id="roles"><div class="tag">07 &nbsp; / &nbsp; Hiring evidence</div>
+<h2>Tell two stories from the same repository.</h2>
+<div class="split"><div><h3>Forward deployed engineer</h3>
+<p><a href="https://openai.com/careers/forward-deployed-engineer-singapore-singapore/">OpenAI’s FDE posting</a> stresses discovery, deployment and measurable adoption. Bangalore examples at <a href="https://jobs.ashbyhq.com/aiprise/24b1dfe0-c661-4d3b-8992-2c614354a705">AiPrise</a> and <a href="https://jobs.ashbyhq.com/trailhq/c3715ba7-2924-4432-b78e-3acc56b8e823/">Trail</a> emphasize integration and adapting workflows to customers.</p>
+<p>Lead with the incident map, a constraint that changed the design, the connector, a rollback and what the operator said after the second demo.</p></div>
+<div><h3>Applied AI engineer</h3>
+<p><a href="https://openai.com/careers/applied-ai-engineer-singapore/">OpenAI’s applied AI posting</a> asks for evaluation, integration, reliability, latency and cost decisions. <a href="https://jobs.ashbyhq.com/Meraki-Labs/57817c37-f0d4-4332-84d0-14b1d2cf2792">Meraki Labs’ Bangalore posting</a> highlights ingestion and retrieval quality.</p>
+<p>Lead with the model comparison, unseen merchant examples, source-grounded extraction and a failure the evaluation caught. Explain which components stayed deterministic and why.</p></div></div>
+<p>Use these descriptions as skill signals. Openings and experience requirements can change. The project provides interview material without guaranteeing interviews.</p>
+<h3>Three-minute demo script</h3>
+<p><strong>0:00–0:35</strong> Open the original conversation and the provider snapshot. Ask what the customer was promised. <strong>0:35–1:25</strong> Inject the late failure, then replay it twice. Show one review and its evidence. <strong>1:25–2:10</strong> Add a successful replacement before approval. Show the outdated draft blocked. <strong>2:10–3:00</strong> Show a provider outage and the measured comparison with the rules baseline.</p>
+<h3>Résumé template for after the build</h3>
+<blockquote>Built a refund investigation service linking payment events to closed support tickets. Evaluated [N] held-out case families against a rules baseline, achieving [X/Y] correct follow-up decisions and [Z] duplicate writes in [M] replay trials.</blockquote>
+<p>Replace every bracket with measured results. Identify simulated cases and sandbox integrations explicitly. Add customer savings only if a real pilot measures them.</p>
+</section>
+<footer>RefundTrace · Independent portfolio proposal · 17 December 2026<br>Adapted from the AI Engineer and FDE YouTube Roadmap. All case identifiers and timelines above are fictional. External links lead to the underlying sources.</footer>
+</main>
+<script>
+const states=[
+['CLOSED','A rep confirms the refund','The rep wrote “Your ₹2,400 refund went through.” The gateway showed initial success. Keep the payment reference linked to the conversation.','DAY 01 · refund.updated · evt_71','0 reviews · 0 follow-ups · 0 payments sent'],
+['REVIEW','A new failure contradicts the reply','The earlier reply said the refund had gone through. The provider now reports a failed refund for the same payment.','DAY 02 · refund.failed · evt_72','1 review · 0 follow-ups · 0 payments sent'],
+['DUPLICATE','The same failure arrives twice','The event ID already exists. Preserve the first review and ignore this duplicate delivery. The original ticket stays closed.','DAY 02 · refund.failed · evt_72','1 review · 0 follow-ups · 0 payments sent'],
+['LINKED','One linked follow-up','The reviewer checks the latest state and approves a simulated internal follow-up. The original stays closed. No customer message or payment is sent.','DAY 02 · case_0483 → case_0482','1 review · 1 follow-up · 0 payments sent']
+];
+const outcomes={
+ base:states[3],
+ paid:['BLOCKED','The earlier draft is stale','A verified replacement for the full ₹2,400 now covers the failed attempt. Invalidate the old approval. The rep can review the new evidence and decide whether to send an update.','DAY 03 · replacement succeeded · evt_73','1 review · 0 follow-ups · 0 payments sent'],
+ down:['ON HOLD','Current status is unavailable','The provider timed out. Preserve the review and pause the write. Show the last verified record with its timestamp. Retry within limits or hand the case to an operator.','DAY 03 · provider timeout · status unknown','1 review · 0 follow-ups · 0 payments sent']
+};
+const variant=document.getElementById('variant');
+const steps=[...document.querySelectorAll('.steps button')];
+function show(i){
+const row=i===3?outcomes[variant.value]:states[i];
+steps.forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+['status','what','evidenceText','ref','proof'].forEach((id,j)=>document.getElementById(id).textContent=row[j]);
+}
+steps.forEach((btn,i)=>btn.onclick=()=>show(i));
+variant.onchange=()=>show(3);
+const groups=[...document.querySelectorAll('details')],expand=document.querySelector('#expand');
+const all=()=>groups.every(g=>g.open);
+groups.forEach(g=>g.ontoggle=()=>expand.textContent=all()?'Collapse all stages':'Expand all stages');
+expand.onclick=()=>{const v=!all();groups.forEach(g=>g.open=v)};
+let old;
+window.onbeforeprint=()=>{old=groups.map(g=>g.open);groups.forEach(g=>g.open=true)};
+window.onafterprint=()=>groups.forEach((g,i)=>g.open=old[i]);
+</script>
+</html>

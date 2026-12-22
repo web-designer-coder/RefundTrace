@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "splits": {
+    "development": {
+      "count": 40,
+      "sha256": "85502fd0d92846f87ffd12590c0e2d4466cf1c790ac987f8cfeb98c84af07aaf"
+    },
+    "holdout": {
+      "count": 20,
+      "sha256": "1d49d45b31ffb42ceb246a5e44baab980705d444aa56f5ff61341740cd5c77f3"
+    }
+  }
+}

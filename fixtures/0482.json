@@ -1,0 +1,72 @@
+{
+  "synthetic": true,
+  "tenant": "shop",
+  "account": "acct_11",
+  "ticket": "0482",
+  "order": "ORD-8231",
+  "obligation": "obl_07",
+  "currency": "INR",
+  "amount_minor": 240000,
+  "events": [
+    {
+      "id": "evt_71",
+      "at": "2026-12-01T09:12:00Z",
+      "source": "Provider",
+      "detail": "The first attempt appeared successful."
+    },
+    {
+      "id": "msg_09",
+      "at": "2026-12-01T09:18:00Z",
+      "source": "Support",
+      "detail": "Your ₹2,400 refund went through."
+    },
+    {
+      "id": "evt_72",
+      "at": "2026-12-02T14:06:00Z",
+      "source": "Provider",
+      "detail": "The same refund attempt later failed."
+    }
+  ],
+  "scenarios": [
+    {
+      "key": "failure",
+      "label": "Late failure",
+      "replacement_minor": 0,
+      "remaining_minor": 240000,
+      "expected": "review",
+      "reason": "A payment failure contradicts the earlier reply. Ask a reviewer to check the correction before creating a linked follow-up."
+    },
+    {
+      "key": "duplicate",
+      "label": "Duplicate event",
+      "replacement_minor": 0,
+      "remaining_minor": 240000,
+      "expected": "review",
+      "reason": "The same failure arrived again. Keep the existing review. Repeated deliveries must never create another follow-up."
+    },
+    {
+      "key": "partial",
+      "label": "Partial replacement",
+      "replacement_minor": 90000,
+      "remaining_minor": 150000,
+      "expected": "review",
+      "reason": "A linked replacement covers ₹900. Keep the remaining ₹1,500 under review and retire the earlier full-amount draft."
+    },
+    {
+      "key": "replaced",
+      "label": "Full replacement",
+      "replacement_minor": 240000,
+      "remaining_minor": 0,
+      "expected": "superseded",
+      "reason": "A linked replacement covers the full amount. Block the outdated draft. A reviewer can check whether a new update is appropriate."
+    },
+    {
+      "key": "offline",
+      "label": "Provider offline",
+      "replacement_minor": null,
+      "remaining_minor": null,
+      "expected": "hold",
+      "reason": "The last known attempt failed. Current coverage is unknown. Pause approval until the provider can be checked again."
+    }
+  ]
+}

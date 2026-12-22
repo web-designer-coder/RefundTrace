@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RefundTrace · Refund investigation</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="index.html" aria-label="RefundTrace home"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path fill="#5be4ff" d="M1 10 18 1l17 9-17 9z"/><path fill="#249cff" d="m1 18 6-3 11 6 11-6 6 3-17 9z"/><path fill="#3263ff" d="m1 26 6-3 11 6 11-6 6 3-17 9z"/></svg>RefundTrace</a><div class="links"><a href="#workflow">How it works</a><a href="#replay">Case replay</a><a href="Project-Brief.html">Project brief</a></div><a class="small-btn" href="dashboard.html">Open dashboard <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></header>
+<main>
+<section class="hero">
+<div class="wrap intro">
+<div class="copy">
+<div class="eyebrow"><b></b> Payment operations</div>
+<h1>The ticket closed.<br>The refund failed.<br><span>We caught it.</span></h1>
+<p>RefundTrace connects payment events to past support conversations, flags broken promises and drafts a follow-up for human review.</p>
+<div class="buttons"><a class="primary" href="dashboard.html">Try the demo <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="secondary" href="#workflow">How it works <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+</div>
+<div class="visual">
+<div id="blueprint" class="diagram" role="img" aria-label="Interactive payment card, transaction record and support ticket. A late refund failure links all three."></div>
+<div class="mode" role="group" aria-label="Illustration mode"><button data-view="wire">Blueprint</button><button data-view="lens" aria-pressed="true">Reveal</button><button data-view="solid">Live view</button></div>
+<div class="tip" id="hint">Move over the stack to reveal the payment</div>
+</div>
+</div>
+</section>
+<section id="workflow" class="wrap section">
+<div class="eyebrow">01 &nbsp;/&nbsp; How it works</div>
+<h2>Follow the evidence.</h2>
+<div class="story">
+<div class="diagram" id="stack" role="img" aria-label="Exploded view of the three records behind one refund"></div>
+<div class="steps">
+<button aria-pressed="true"><small>01</small><span><strong>Trace the payment</strong>Match the refund ID to the original order. Check the latest provider status and any replacement payments.</span></button>
+<button aria-pressed="false"><small>02</small><span><strong>Check the promise</strong>Find the exact message the customer received. A promise to investigate is different from a promise that a refund went through.</span></button>
+<button aria-pressed="false"><small>03</small><span><strong>Review the correction</strong>Compare the evidence with a suggested reply. If the facts change before approval, the draft stops here.</span></button>
+</div>
+</div>
+</section>
+<section id="replay"><div class="wrap section">
+<div class="eyebrow">02 &nbsp;/&nbsp; Case replay</div>
+<h2>One failure. Three outcomes.</h2>
+<p>Try the same ₹2,400 refund with a different event just before approval.</p>
+<div class="outcomes">
+<a href="dashboard.html?case=0482"><small>01 &nbsp; / &nbsp; Failed</small><strong>A refund falls through</strong>Review the message and approve one linked follow-up. <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="dashboard.html?case=0482&amp;event=replaced"><small>02 &nbsp; / &nbsp; Replaced</small><strong>A second attempt succeeds</strong>See why the earlier draft is blocked. <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a href="dashboard.html?case=0482&amp;event=offline"><small>03 &nbsp; / &nbsp; Unverified</small><strong>The provider goes offline</strong>Inspect the last known state and retry verification. <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div>
+</div></section>
+</main><footer class="wrap"><a class="brand" href="index.html" aria-label="RefundTrace home"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path fill="#5be4ff" d="M1 10 18 1l17 9-17 9z"/><path fill="#249cff" d="m1 18 6-3 11 6 11-6 6 3-17 9z"/><path fill="#3263ff" d="m1 26 6-3 11 6 11-6 6 3-17 9z"/></svg>RefundTrace</a><span>Interactive prototype · Synthetic data only</span><a href="Project-Brief.html">Read the project brief ↗</a></footer>
+</body></html>

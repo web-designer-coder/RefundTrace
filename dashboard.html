@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Case review · RefundTrace</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="dashboard.css"><script defer src="dashboard.js"></script></head>
+<body>
+<header><nav><a class="brand" href="index.html" aria-label="RefundTrace home"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path fill="#5be4ff" d="M1 10 18 1l17 9-17 9z"/><path fill="#249cff" d="m1 18 6-3 11 6 11-6 6 3-17 9z"/><path fill="#3263ff" d="m1 26 6-3 11 6 11-6 6 3-17 9z"/></svg>RefundTrace</a><span class="demo">Sandbox</span><a href="index.html" class="back">← Overview</a></nav></header>
+<main>
+<div class="title"><div><h1>Refund investigations</h1><p>Synthetic cases · Actions stay in this tab until you reload.</p></div><button type="button" id="reset">Reset demo</button></div>
+<div class="layout">
+<aside><div class="filters"><div class="row"><h2>Case queue</h2><span id="count"></span></div>
+<input id="search" type="search" aria-label="Search tickets" placeholder="Search by order or ticket ID">
+<select aria-label="Filter cases by status" id="filter"><option value="">All statuses</option><option>Needs review</option><option>On hold</option><option>Replaced</option><option>Approved</option></select></div>
+<div id="queue"></div></aside>
+<section id="case" aria-label="Selected investigation"></section>
+</div>
+</main></body></html>

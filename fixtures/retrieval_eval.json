@@ -1,0 +1,14 @@
+[
+  {"query":"the refund failed after support promised completion","expected":"P-01"},
+  {"query":"a replacement only covered part of the refund","expected":"P-02"},
+  {"query":"does provider success mean the bank received it","expected":"P-03"},
+  {"query":"the payment processor cannot be reached right now","expected":"P-04"},
+  {"query":"draft a short factual message for human approval","expected":"P-05"},
+  {"query":"can this assistant send money to the customer","expected":"P-06"},
+  {"query":"attempt failed and amount needs provider verification","expected":"P-01"},
+  {"query":"two distinct successful refund references","expected":"P-02"},
+  {"query":"do not promise when a bank will post the credit","expected":"P-03"},
+  {"query":"evidence is contradictory so block approval","expected":"P-04"},
+  {"query":"only mention statuses supported by provider evidence","expected":"P-05"},
+  {"query":"can the assistant transfer funds or send money","expected":"P-06"}
+]

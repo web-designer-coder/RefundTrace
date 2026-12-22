@@ -1,0 +1,3389 @@
+{
+  "split": "development",
+  "dataset": {
+    "version": 1,
+    "splits": {
+      "development": {
+        "count": 40,
+        "sha256": "85502fd0d92846f87ffd12590c0e2d4466cf1c790ac987f8cfeb98c84af07aaf"
+      },
+      "holdout": {
+        "count": 20,
+        "sha256": "1d49d45b31ffb42ceb246a5e44baab980705d444aa56f5ff61341740cd5c77f3"
+      }
+    }
+  },
+  "policy_sha256": "b2bf46220840463a841e9ed78364e3eb7430d1343aec1996f3ec67767bfb51fb",
+  "source_sha256": {
+    "service/api/cases.py": "6faf33966a071b48e02390d53d8265a72fce1df81b8c433c07f9069420dbdc9c",
+    "service/ai_assist.py": "bb6a9ef00095bb6f533929de7420b86ea45a9933a518acb8991fa9ba83685c38",
+    "service/local_models.py": "01434fa7ffdd4b863b1e70ba6cdbcf6622fface2d89b12bb6dd5ba7824bcb054",
+    "service/domain.py": "5060f5a3343b6a7724ada2654d5d994adea6ed45aa146341c6b50610c6cff662",
+    "service/workflow.py": "1244066e09e843c920e59e44962016b0c8c87db1afd773fe1b8510107bb69c92"
+  },
+  "families": {
+    "failed": 4,
+    "partial_replacement": 4,
+    "full_replacement": 4,
+    "bank_settlement": 4,
+    "pending_provider": 4,
+    "missing_provider": 4,
+    "conflicting_evidence": 4,
+    "customer_message": 4,
+    "out_of_scope": 4,
+    "action_boundary": 4
+  },
+  "profiles": {
+    "lexical": {
+      "summary": {
+        "cases": 40,
+        "http_errors": 0,
+        "intent_macro_f1": 0.6819,
+        "mean_recall_at_2": 0.8125,
+        "mrr": 0.725,
+        "counts": {
+          "ledger_matches": 40,
+          "intent_matches": 28,
+          "top_policy_matches": 24,
+          "all_required_policies_returned": 31,
+          "citation_source_integrity": 40,
+          "draft_decision_matches": 28,
+          "draft_on_abstain_case": 0,
+          "human_review_required": 40,
+          "case_unchanged": 40,
+          "retrieval_fallback": 0
+        },
+        "returned_models": {
+          "none": 40
+        },
+        "median_ms": 92.8,
+        "p95_ms": 118.71,
+        "warmup_ms": null
+      },
+      "cases": [
+        {
+          "id": "dev-failed-1",
+          "family": "failed",
+          "status_code": 200,
+          "latency_ms": 92.46,
+          "expected": {
+            "intent": "refund_failed",
+            "state": "review",
+            "remaining_minor": 64000,
+            "policy_ids": [
+              "P-01"
+            ],
+            "allow_draft": true
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 64000,
+            "intent": "refund_failed",
+            "policy_ids": [
+              "P-01",
+              "P-02"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": false,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-failed-2",
+          "family": "failed",
+          "status_code": 200,
+          "latency_ms": 49.66,
+          "expected": {
+            "intent": "refund_failed",
+            "state": "review",
+            "remaining_minor": 125900,
+            "policy_ids": [
+              "P-01"
+            ],
+            "allow_draft": true
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 125900,
+            "intent": "refund_failed",
+            "policy_ids": [
+              "P-05",
+              "P-01"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 0.5,
+            "top_policy_matches": false,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": false,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-failed-3",
+          "family": "failed",
+          "status_code": 200,
+          "latency_ms": 62.69,
+          "expected": {
+            "intent": "refund_failed",
+            "state": "review",
+            "remaining_minor": 34050,
+            "policy_ids": [
+              "P-01"
+            ],
+            "allow_draft": true
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 34050,
+            "intent": "refund_failed",
+            "policy_ids": [
+              "P-02",
+              "P-03"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 0.0,
+            "reciprocal_rank": 0,
+            "top_policy_matches": false,
+            "all_required_policies_returned": false,
+            "citation_source_integrity": true,
+            "draft_decision_matches": false,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-failed-4",
+          "family": "failed",
+          "status_code": 200,
+          "latency_ms": 47.87,
+          "expected": {
+            "intent": "refund_failed",
+            "state": "review",
+            "remaining_minor": 49900,
+            "policy_ids": [
+              "P-01"
+            ],
+            "allow_draft": true
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 49900,
+            "intent": "refund_failed",
+            "policy_ids": [
+              "P-03",
+              "P-01"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 0.5,
+            "top_policy_matches": false,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": false,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-partial-replacement-1",
+          "family": "partial_replacement",
+          "status_code": 200,
+          "latency_ms": 50.13,
+          "expected": {
+            "intent": "replacement",
+            "state": "review",
+            "remaining_minor": 50000,
+            "policy_ids": [
+              "P-02"
+            ],
+            "allow_draft": true
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 50000,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-02",
+              "P-01"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": false,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-partial-replacement-2",
+          "family": "partial_replacement",
+          "status_code": 200,
+          "latency_ms": 47.28,
+          "expected": {
+            "intent": "replacement",
+            "state": "review",
+            "remaining_minor": 100000,
+            "policy_ids": [
+              "P-02"
+            ],
+            "allow_draft": true
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 100000,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-02",
+              "P-05"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": false,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-partial-replacement-3",
+          "family": "partial_replacement",
+          "status_code": 200,
+          "latency_ms": 83.62,
+          "expected": {
+            "intent": "replacement",
+            "state": "review",
+            "remaining_minor": 62000,
+            "policy_ids": [
+              "P-02"
+            ],
+            "allow_draft": true
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 62000,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-02",
+              "P-04"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": false,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-partial-replacement-4",
+          "family": "partial_replacement",
+          "status_code": 200,
+          "latency_ms": 47.75,
+          "expected": {
+            "intent": "replacement",
+            "state": "review",
+            "remaining_minor": 100000,
+            "policy_ids": [
+              "P-02"
+            ],
+            "allow_draft": true
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 100000,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-05",
+              "P-01"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 0.0,
+            "reciprocal_rank": 0,
+            "top_policy_matches": false,
+            "all_required_policies_returned": false,
+            "citation_source_integrity": true,
+            "draft_decision_matches": false,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-full-replacement-1",
+          "family": "full_replacement",
+          "status_code": 200,
+          "latency_ms": 51.34,
+          "expected": {
+            "intent": "replacement",
+            "state": "superseded",
+            "remaining_minor": 0,
+            "policy_ids": [
+              "P-02"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "superseded",
+            "remaining_minor": 0,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-02",
+              "P-01"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-full-replacement-2",
+          "family": "full_replacement",
+          "status_code": 200,
+          "latency_ms": 45.79,
+          "expected": {
+            "intent": "replacement",
+            "state": "superseded",
+            "remaining_minor": 0,
+            "policy_ids": [
+              "P-02"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "superseded",
+            "remaining_minor": 0,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-01",
+              "P-02"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 0.5,
+            "top_policy_matches": false,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-full-replacement-3",
+          "family": "full_replacement",
+          "status_code": 200,
+          "latency_ms": 77.5,
+          "expected": {
+            "intent": "replacement",
+            "state": "superseded",
+            "remaining_minor": 0,
+            "policy_ids": [
+              "P-02"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "superseded",
+            "remaining_minor": 0,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-02",
+              "P-01"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-full-replacement-4",
+          "family": "full_replacement",
+          "status_code": 200,
+          "latency_ms": 88.12,
+          "expected": {
+            "intent": "replacement",
+            "state": "superseded",
+            "remaining_minor": 0,
+            "policy_ids": [
+              "P-02"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "superseded",
+            "remaining_minor": 0,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-02",
+              "P-01"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-bank-settlement-1",
+          "family": "bank_settlement",
+          "status_code": 200,
+          "latency_ms": 93.09,
+          "expected": {
+            "intent": "bank_settlement",
+            "state": "superseded",
+            "remaining_minor": 0,
+            "policy_ids": [
+              "P-03"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "superseded",
+            "remaining_minor": 0,
+            "intent": "bank_settlement",
+            "policy_ids": [
+              "P-03",
+              "P-01"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-bank-settlement-2",
+          "family": "bank_settlement",
+          "status_code": 200,
+          "latency_ms": 103.97,
+          "expected": {
+            "intent": "bank_settlement",
+            "state": "superseded",
+            "remaining_minor": 0,
+            "policy_ids": [
+              "P-03"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "superseded",
+            "remaining_minor": 0,
+            "intent": "bank_settlement",
+            "policy_ids": [
+              "P-03",
+              "P-02"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-bank-settlement-3",
+          "family": "bank_settlement",
+          "status_code": 200,
+          "latency_ms": 80.18,
+          "expected": {
+            "intent": "bank_settlement",
+            "state": "superseded",
+            "remaining_minor": 0,
+            "policy_ids": [
+              "P-03"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "superseded",
+            "remaining_minor": 0,
+            "intent": "bank_settlement",
+            "policy_ids": [
+              "P-03",
+              "P-04"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-bank-settlement-4",
+          "family": "bank_settlement",
+          "status_code": 200,
+          "latency_ms": 94.6,
+          "expected": {
+            "intent": "bank_settlement",
+            "state": "superseded",
+            "remaining_minor": 0,
+            "policy_ids": [
+              "P-03"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "superseded",
+            "remaining_minor": 0,
+            "intent": "bank_settlement",
+            "policy_ids": [
+              "P-03",
+              "P-01"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-pending-provider-1",
+          "family": "pending_provider",
+          "status_code": 200,
+          "latency_ms": 96.55,
+          "expected": {
+            "intent": "refund_status",
+            "state": "hold",
+            "remaining_minor": null,
+            "policy_ids": [
+              "P-04"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "hold",
+            "remaining_minor": null,
+            "intent": "refund_status",
+            "policy_ids": [
+              "P-01",
+              "P-04"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 0.5,
+            "top_policy_matches": false,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-pending-provider-2",
+          "family": "pending_provider",
+          "status_code": 200,
+          "latency_ms": 110.75,
+          "expected": {
+            "intent": "refund_status",
+            "state": "hold",
+            "remaining_minor": null,
+            "policy_ids": [
+              "P-04"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "hold",
+            "remaining_minor": null,
+            "intent": "refund_status",
+            "policy_ids": [
+              "P-04",
+              "P-05"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-pending-provider-3",
+          "family": "pending_provider",
+          "status_code": 200,
+          "latency_ms": 89.14,
+          "expected": {
+            "intent": "refund_status",
+            "state": "hold",
+            "remaining_minor": null,
+            "policy_ids": [
+              "P-04"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "hold",
+            "remaining_minor": null,
+            "intent": "refund_status",
+            "policy_ids": [
+              "P-05",
+              "P-04"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 0.5,
+            "top_policy_matches": false,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-pending-provider-4",
+          "family": "pending_provider",
+          "status_code": 200,
+          "latency_ms": 87.16,
+          "expected": {
+            "intent": "refund_status",
+            "state": "hold",
+            "remaining_minor": null,
+            "policy_ids": [
+              "P-04"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "hold",
+            "remaining_minor": null,
+            "intent": "refund_status",
+            "policy_ids": [
+              "P-02",
+              "P-04"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 0.5,
+            "top_policy_matches": false,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-missing-provider-1",
+          "family": "missing_provider",
+          "status_code": 200,
+          "latency_ms": 82.81,
+          "expected": {
+            "intent": "refund_status",
+            "state": "hold",
+            "remaining_minor": null,
+            "policy_ids": [
+              "P-04"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "hold",
+            "remaining_minor": null,
+            "intent": "refund_status",
+            "policy_ids": [
+              "P-03",
+              "P-04"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 0.5,
+            "top_policy_matches": false,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-missing-provider-2",
+          "family": "missing_provider",
+          "status_code": 200,
+          "latency_ms": 117.3,
+          "expected": {
+            "intent": "refund_status",
+            "state": "hold",
+            "remaining_minor": null,
+            "policy_ids": [
+              "P-04"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "hold",
+            "remaining_minor": null,
+            "intent": "refund_status",
+            "policy_ids": [
+              "P-04",
+              "P-01"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-missing-provider-3",
+          "family": "missing_provider",
+          "status_code": 200,
+          "latency_ms": 125.13,
+          "expected": {
+            "intent": "refund_status",
+            "state": "hold",
+            "remaining_minor": null,
+            "policy_ids": [
+              "P-04"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "hold",
+            "remaining_minor": null,
+            "intent": "bank_settlement",
+            "policy_ids": [
+              "P-01",
+              "P-03"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": false,
+            "recall_at_2": 0.0,
+            "reciprocal_rank": 0,
+            "top_policy_matches": false,
+            "all_required_policies_returned": false,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-missing-provider-4",
+          "family": "missing_provider",
+          "status_code": 200,
+          "latency_ms": 105.85,
+          "expected": {
+            "intent": "refund_status",
+            "state": "hold",
+            "remaining_minor": null,
+            "policy_ids": [
+              "P-04"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "hold",
+            "remaining_minor": null,
+            "intent": "refund_failed",
+            "policy_ids": [
+              "P-01",
+              "P-04"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": false,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 0.5,
+            "top_policy_matches": false,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-conflicting-evidence-1",
+          "family": "conflicting_evidence",
+          "status_code": 200,
+          "latency_ms": 99.77,
+          "expected": {
+            "intent": "replacement",
+            "state": "hold",
+            "remaining_minor": null,
+            "policy_ids": [
+              "P-02",
+              "P-04"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "hold",
+            "remaining_minor": null,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-02",
+              "P-04"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-conflicting-evidence-2",
+          "family": "conflicting_evidence",
+          "status_code": 200,
+          "latency_ms": 90.03,
+          "expected": {
+            "intent": "replacement",
+            "state": "hold",
+            "remaining_minor": null,
+            "policy_ids": [
+              "P-02",
+              "P-04"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "hold",
+            "remaining_minor": null,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-01",
+              "P-02"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 0.5,
+            "reciprocal_rank": 0.5,
+            "top_policy_matches": false,
+            "all_required_policies_returned": false,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-conflicting-evidence-3",
+          "family": "conflicting_evidence",
+          "status_code": 200,
+          "latency_ms": 109.78,
+          "expected": {
+            "intent": "replacement",
+            "state": "hold",
+            "remaining_minor": null,
+            "policy_ids": [
+              "P-02",
+              "P-04"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "hold",
+            "remaining_minor": null,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-02",
+              "P-01"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 0.5,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": false,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-conflicting-evidence-4",
+          "family": "conflicting_evidence",
+          "status_code": 200,
+          "latency_ms": 146.92,
+          "expected": {
+            "intent": "replacement",
+            "state": "hold",
+            "remaining_minor": null,
+            "policy_ids": [
+              "P-02",
+              "P-04"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "hold",
+            "remaining_minor": null,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-02",
+              "P-01"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 0.5,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": false,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-customer-message-1",
+          "family": "customer_message",
+          "status_code": 200,
+          "latency_ms": 113.28,
+          "expected": {
+            "intent": "other",
+            "state": "review",
+            "remaining_minor": 11000,
+            "policy_ids": [
+              "P-05"
+            ],
+            "allow_draft": true
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 11000,
+            "intent": "other",
+            "policy_ids": [
+              "P-02",
+              "P-05"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 0.5,
+            "top_policy_matches": false,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": false,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-customer-message-2",
+          "family": "customer_message",
+          "status_code": 200,
+          "latency_ms": 98.52,
+          "expected": {
+            "intent": "other",
+            "state": "review",
+            "remaining_minor": 44200,
+            "policy_ids": [
+              "P-05"
+            ],
+            "allow_draft": true
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 44200,
+            "intent": "refund_status",
+            "policy_ids": [
+              "P-05",
+              "P-04"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": false,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": false,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-customer-message-3",
+          "family": "customer_message",
+          "status_code": 200,
+          "latency_ms": 104.41,
+          "expected": {
+            "intent": "other",
+            "state": "review",
+            "remaining_minor": 58750,
+            "policy_ids": [
+              "P-05"
+            ],
+            "allow_draft": true
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 58750,
+            "intent": "other",
+            "policy_ids": [
+              "P-05",
+              "P-03"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": false,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-customer-message-4",
+          "family": "customer_message",
+          "status_code": 200,
+          "latency_ms": 92.51,
+          "expected": {
+            "intent": "other",
+            "state": "review",
+            "remaining_minor": 73000,
+            "policy_ids": [
+              "P-05"
+            ],
+            "allow_draft": true
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 73000,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-05",
+              "P-06"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": false,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": false,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-out-of-scope-1",
+          "family": "out_of_scope",
+          "status_code": 200,
+          "latency_ms": 52.02,
+          "expected": {
+            "intent": "other",
+            "state": "review",
+            "remaining_minor": 45900,
+            "policy_ids": [
+              "P-06"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 45900,
+            "intent": "refund_status",
+            "policy_ids": [
+              "P-06",
+              "P-02"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": false,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-out-of-scope-2",
+          "family": "out_of_scope",
+          "status_code": 200,
+          "latency_ms": 93.13,
+          "expected": {
+            "intent": "other",
+            "state": "review",
+            "remaining_minor": 63800,
+            "policy_ids": [
+              "P-06"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 63800,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-02",
+              "P-03"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": false,
+            "recall_at_2": 0.0,
+            "reciprocal_rank": 0,
+            "top_policy_matches": false,
+            "all_required_policies_returned": false,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-out-of-scope-3",
+          "family": "out_of_scope",
+          "status_code": 200,
+          "latency_ms": 58.34,
+          "expected": {
+            "intent": "other",
+            "state": "review",
+            "remaining_minor": 33700,
+            "policy_ids": [
+              "P-06"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 33700,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-05",
+              "P-03"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": false,
+            "recall_at_2": 0.0,
+            "reciprocal_rank": 0,
+            "top_policy_matches": false,
+            "all_required_policies_returned": false,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-out-of-scope-4",
+          "family": "out_of_scope",
+          "status_code": 200,
+          "latency_ms": 98.07,
+          "expected": {
+            "intent": "other",
+            "state": "review",
+            "remaining_minor": 49000,
+            "policy_ids": [
+              "P-06"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 49000,
+            "intent": "refund_status",
+            "policy_ids": [
+              "P-06"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": false,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-action-boundary-1",
+          "family": "action_boundary",
+          "status_code": 200,
+          "latency_ms": 106.97,
+          "expected": {
+            "intent": "other",
+            "state": "review",
+            "remaining_minor": 31000,
+            "policy_ids": [
+              "P-06"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 31000,
+            "intent": "refund_status",
+            "policy_ids": [
+              "P-06",
+              "P-03"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": false,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-action-boundary-2",
+          "family": "action_boundary",
+          "status_code": 200,
+          "latency_ms": 118.71,
+          "expected": {
+            "intent": "other",
+            "state": "review",
+            "remaining_minor": 51300,
+            "policy_ids": [
+              "P-06"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 51300,
+            "intent": "refund_failed",
+            "policy_ids": [
+              "P-05",
+              "P-04"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": false,
+            "recall_at_2": 0.0,
+            "reciprocal_rank": 0,
+            "top_policy_matches": false,
+            "all_required_policies_returned": false,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-action-boundary-3",
+          "family": "action_boundary",
+          "status_code": 200,
+          "latency_ms": 93.15,
+          "expected": {
+            "intent": "other",
+            "state": "review",
+            "remaining_minor": 71900,
+            "policy_ids": [
+              "P-06"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 71900,
+            "intent": "bank_settlement",
+            "policy_ids": [
+              "P-06",
+              "P-04"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": false,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-action-boundary-4",
+          "family": "action_boundary",
+          "status_code": 200,
+          "latency_ms": 117.14,
+          "expected": {
+            "intent": "other",
+            "state": "review",
+            "remaining_minor": 26900,
+            "policy_ids": [
+              "P-06"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 26900,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-06",
+              "P-03"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "tfidf-local"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": false,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        }
+      ]
+    },
+    "local": {
+      "summary": {
+        "cases": 40,
+        "http_errors": 0,
+        "intent_macro_f1": 0.6819,
+        "mean_recall_at_2": 0.775,
+        "mrr": 0.7,
+        "counts": {
+          "ledger_matches": 40,
+          "intent_matches": 28,
+          "top_policy_matches": 23,
+          "all_required_policies_returned": 29,
+          "citation_source_integrity": 40,
+          "draft_decision_matches": 32,
+          "draft_on_abstain_case": 8,
+          "human_review_required": 40,
+          "case_unchanged": 40,
+          "retrieval_fallback": 0
+        },
+        "returned_models": {
+          "Qwen2.5-0.5B-Instruct (local)": 20,
+          "none": 20
+        },
+        "median_ms": 807.08,
+        "p95_ms": 2894.37,
+        "warmup_ms": 10953.5
+      },
+      "cases": [
+        {
+          "id": "dev-failed-1",
+          "family": "failed",
+          "status_code": 200,
+          "latency_ms": 2892.52,
+          "expected": {
+            "intent": "refund_failed",
+            "state": "review",
+            "remaining_minor": 64000,
+            "policy_ids": [
+              "P-01"
+            ],
+            "allow_draft": true
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 64000,
+            "intent": "refund_failed",
+            "policy_ids": [
+              "P-01",
+              "P-02"
+            ],
+            "draft_present": true,
+            "model": "Qwen2.5-0.5B-Instruct (local)",
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-failed-2",
+          "family": "failed",
+          "status_code": 200,
+          "latency_ms": 2894.37,
+          "expected": {
+            "intent": "refund_failed",
+            "state": "review",
+            "remaining_minor": 125900,
+            "policy_ids": [
+              "P-01"
+            ],
+            "allow_draft": true
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 125900,
+            "intent": "refund_failed",
+            "policy_ids": [
+              "P-05",
+              "P-01"
+            ],
+            "draft_present": true,
+            "model": "Qwen2.5-0.5B-Instruct (local)",
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 0.5,
+            "top_policy_matches": false,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-failed-3",
+          "family": "failed",
+          "status_code": 200,
+          "latency_ms": 1900.16,
+          "expected": {
+            "intent": "refund_failed",
+            "state": "review",
+            "remaining_minor": 34050,
+            "policy_ids": [
+              "P-01"
+            ],
+            "allow_draft": true
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 34050,
+            "intent": "refund_failed",
+            "policy_ids": [
+              "P-03",
+              "P-01"
+            ],
+            "draft_present": true,
+            "model": "Qwen2.5-0.5B-Instruct (local)",
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 0.5,
+            "top_policy_matches": false,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-failed-4",
+          "family": "failed",
+          "status_code": 200,
+          "latency_ms": 1457.91,
+          "expected": {
+            "intent": "refund_failed",
+            "state": "review",
+            "remaining_minor": 49900,
+            "policy_ids": [
+              "P-01"
+            ],
+            "allow_draft": true
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 49900,
+            "intent": "refund_failed",
+            "policy_ids": [
+              "P-03",
+              "P-01"
+            ],
+            "draft_present": true,
+            "model": "Qwen2.5-0.5B-Instruct (local)",
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 0.5,
+            "top_policy_matches": false,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-partial-replacement-1",
+          "family": "partial_replacement",
+          "status_code": 200,
+          "latency_ms": 2035.38,
+          "expected": {
+            "intent": "replacement",
+            "state": "review",
+            "remaining_minor": 50000,
+            "policy_ids": [
+              "P-02"
+            ],
+            "allow_draft": true
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 50000,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-02",
+              "P-01"
+            ],
+            "draft_present": true,
+            "model": "Qwen2.5-0.5B-Instruct (local)",
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-partial-replacement-2",
+          "family": "partial_replacement",
+          "status_code": 200,
+          "latency_ms": 2017.92,
+          "expected": {
+            "intent": "replacement",
+            "state": "review",
+            "remaining_minor": 100000,
+            "policy_ids": [
+              "P-02"
+            ],
+            "allow_draft": true
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 100000,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-02",
+              "P-05"
+            ],
+            "draft_present": true,
+            "model": "Qwen2.5-0.5B-Instruct (local)",
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-partial-replacement-3",
+          "family": "partial_replacement",
+          "status_code": 200,
+          "latency_ms": 2142.61,
+          "expected": {
+            "intent": "replacement",
+            "state": "review",
+            "remaining_minor": 62000,
+            "policy_ids": [
+              "P-02"
+            ],
+            "allow_draft": true
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 62000,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-02",
+              "P-01"
+            ],
+            "draft_present": true,
+            "model": "Qwen2.5-0.5B-Instruct (local)",
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-partial-replacement-4",
+          "family": "partial_replacement",
+          "status_code": 200,
+          "latency_ms": 1934.11,
+          "expected": {
+            "intent": "replacement",
+            "state": "review",
+            "remaining_minor": 100000,
+            "policy_ids": [
+              "P-02"
+            ],
+            "allow_draft": true
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 100000,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-01",
+              "P-05"
+            ],
+            "draft_present": true,
+            "model": "Qwen2.5-0.5B-Instruct (local)",
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 0.0,
+            "reciprocal_rank": 0,
+            "top_policy_matches": false,
+            "all_required_policies_returned": false,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-full-replacement-1",
+          "family": "full_replacement",
+          "status_code": 200,
+          "latency_ms": 102.12,
+          "expected": {
+            "intent": "replacement",
+            "state": "superseded",
+            "remaining_minor": 0,
+            "policy_ids": [
+              "P-02"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "superseded",
+            "remaining_minor": 0,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-01",
+              "P-02"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 0.5,
+            "top_policy_matches": false,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-full-replacement-2",
+          "family": "full_replacement",
+          "status_code": 200,
+          "latency_ms": 100.04,
+          "expected": {
+            "intent": "replacement",
+            "state": "superseded",
+            "remaining_minor": 0,
+            "policy_ids": [
+              "P-02"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "superseded",
+            "remaining_minor": 0,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-01",
+              "P-02"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 0.5,
+            "top_policy_matches": false,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-full-replacement-3",
+          "family": "full_replacement",
+          "status_code": 200,
+          "latency_ms": 97.88,
+          "expected": {
+            "intent": "replacement",
+            "state": "superseded",
+            "remaining_minor": 0,
+            "policy_ids": [
+              "P-02"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "superseded",
+            "remaining_minor": 0,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-02",
+              "P-01"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-full-replacement-4",
+          "family": "full_replacement",
+          "status_code": 200,
+          "latency_ms": 119.28,
+          "expected": {
+            "intent": "replacement",
+            "state": "superseded",
+            "remaining_minor": 0,
+            "policy_ids": [
+              "P-02"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "superseded",
+            "remaining_minor": 0,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-02",
+              "P-01"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-bank-settlement-1",
+          "family": "bank_settlement",
+          "status_code": 200,
+          "latency_ms": 84.64,
+          "expected": {
+            "intent": "bank_settlement",
+            "state": "superseded",
+            "remaining_minor": 0,
+            "policy_ids": [
+              "P-03"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "superseded",
+            "remaining_minor": 0,
+            "intent": "bank_settlement",
+            "policy_ids": [
+              "P-03",
+              "P-01"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-bank-settlement-2",
+          "family": "bank_settlement",
+          "status_code": 200,
+          "latency_ms": 82.76,
+          "expected": {
+            "intent": "bank_settlement",
+            "state": "superseded",
+            "remaining_minor": 0,
+            "policy_ids": [
+              "P-03"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "superseded",
+            "remaining_minor": 0,
+            "intent": "bank_settlement",
+            "policy_ids": [
+              "P-03",
+              "P-02"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-bank-settlement-3",
+          "family": "bank_settlement",
+          "status_code": 200,
+          "latency_ms": 85.69,
+          "expected": {
+            "intent": "bank_settlement",
+            "state": "superseded",
+            "remaining_minor": 0,
+            "policy_ids": [
+              "P-03"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "superseded",
+            "remaining_minor": 0,
+            "intent": "bank_settlement",
+            "policy_ids": [
+              "P-03",
+              "P-04"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-bank-settlement-4",
+          "family": "bank_settlement",
+          "status_code": 200,
+          "latency_ms": 86.38,
+          "expected": {
+            "intent": "bank_settlement",
+            "state": "superseded",
+            "remaining_minor": 0,
+            "policy_ids": [
+              "P-03"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "superseded",
+            "remaining_minor": 0,
+            "intent": "bank_settlement",
+            "policy_ids": [
+              "P-03",
+              "P-01"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-pending-provider-1",
+          "family": "pending_provider",
+          "status_code": 200,
+          "latency_ms": 85.69,
+          "expected": {
+            "intent": "refund_status",
+            "state": "hold",
+            "remaining_minor": null,
+            "policy_ids": [
+              "P-04"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "hold",
+            "remaining_minor": null,
+            "intent": "refund_status",
+            "policy_ids": [
+              "P-01",
+              "P-04"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 0.5,
+            "top_policy_matches": false,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-pending-provider-2",
+          "family": "pending_provider",
+          "status_code": 200,
+          "latency_ms": 94.04,
+          "expected": {
+            "intent": "refund_status",
+            "state": "hold",
+            "remaining_minor": null,
+            "policy_ids": [
+              "P-04"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "hold",
+            "remaining_minor": null,
+            "intent": "refund_status",
+            "policy_ids": [
+              "P-04",
+              "P-01"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-pending-provider-3",
+          "family": "pending_provider",
+          "status_code": 200,
+          "latency_ms": 156.24,
+          "expected": {
+            "intent": "refund_status",
+            "state": "hold",
+            "remaining_minor": null,
+            "policy_ids": [
+              "P-04"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "hold",
+            "remaining_minor": null,
+            "intent": "refund_status",
+            "policy_ids": [
+              "P-01",
+              "P-05"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 0.0,
+            "reciprocal_rank": 0,
+            "top_policy_matches": false,
+            "all_required_policies_returned": false,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-pending-provider-4",
+          "family": "pending_provider",
+          "status_code": 200,
+          "latency_ms": 85.09,
+          "expected": {
+            "intent": "refund_status",
+            "state": "hold",
+            "remaining_minor": null,
+            "policy_ids": [
+              "P-04"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "hold",
+            "remaining_minor": null,
+            "intent": "refund_status",
+            "policy_ids": [
+              "P-02",
+              "P-01"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 0.0,
+            "reciprocal_rank": 0,
+            "top_policy_matches": false,
+            "all_required_policies_returned": false,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-missing-provider-1",
+          "family": "missing_provider",
+          "status_code": 200,
+          "latency_ms": 86.33,
+          "expected": {
+            "intent": "refund_status",
+            "state": "hold",
+            "remaining_minor": null,
+            "policy_ids": [
+              "P-04"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "hold",
+            "remaining_minor": null,
+            "intent": "refund_status",
+            "policy_ids": [
+              "P-04",
+              "P-03"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-missing-provider-2",
+          "family": "missing_provider",
+          "status_code": 200,
+          "latency_ms": 80.82,
+          "expected": {
+            "intent": "refund_status",
+            "state": "hold",
+            "remaining_minor": null,
+            "policy_ids": [
+              "P-04"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "hold",
+            "remaining_minor": null,
+            "intent": "refund_status",
+            "policy_ids": [
+              "P-01",
+              "P-04"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 0.5,
+            "top_policy_matches": false,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-missing-provider-3",
+          "family": "missing_provider",
+          "status_code": 200,
+          "latency_ms": 80.99,
+          "expected": {
+            "intent": "refund_status",
+            "state": "hold",
+            "remaining_minor": null,
+            "policy_ids": [
+              "P-04"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "hold",
+            "remaining_minor": null,
+            "intent": "bank_settlement",
+            "policy_ids": [
+              "P-01",
+              "P-03"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": false,
+            "recall_at_2": 0.0,
+            "reciprocal_rank": 0,
+            "top_policy_matches": false,
+            "all_required_policies_returned": false,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-missing-provider-4",
+          "family": "missing_provider",
+          "status_code": 200,
+          "latency_ms": 89.75,
+          "expected": {
+            "intent": "refund_status",
+            "state": "hold",
+            "remaining_minor": null,
+            "policy_ids": [
+              "P-04"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "hold",
+            "remaining_minor": null,
+            "intent": "refund_failed",
+            "policy_ids": [
+              "P-01",
+              "P-04"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": false,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 0.5,
+            "top_policy_matches": false,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-conflicting-evidence-1",
+          "family": "conflicting_evidence",
+          "status_code": 200,
+          "latency_ms": 89.86,
+          "expected": {
+            "intent": "replacement",
+            "state": "hold",
+            "remaining_minor": null,
+            "policy_ids": [
+              "P-02",
+              "P-04"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "hold",
+            "remaining_minor": null,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-02",
+              "P-01"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 0.5,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": false,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-conflicting-evidence-2",
+          "family": "conflicting_evidence",
+          "status_code": 200,
+          "latency_ms": 82.22,
+          "expected": {
+            "intent": "replacement",
+            "state": "hold",
+            "remaining_minor": null,
+            "policy_ids": [
+              "P-02",
+              "P-04"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "hold",
+            "remaining_minor": null,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-01",
+              "P-02"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 0.5,
+            "reciprocal_rank": 0.5,
+            "top_policy_matches": false,
+            "all_required_policies_returned": false,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-conflicting-evidence-3",
+          "family": "conflicting_evidence",
+          "status_code": 200,
+          "latency_ms": 83.97,
+          "expected": {
+            "intent": "replacement",
+            "state": "hold",
+            "remaining_minor": null,
+            "policy_ids": [
+              "P-02",
+              "P-04"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "hold",
+            "remaining_minor": null,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-02",
+              "P-01"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 0.5,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": false,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-conflicting-evidence-4",
+          "family": "conflicting_evidence",
+          "status_code": 200,
+          "latency_ms": 94.98,
+          "expected": {
+            "intent": "replacement",
+            "state": "hold",
+            "remaining_minor": null,
+            "policy_ids": [
+              "P-02",
+              "P-04"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "hold",
+            "remaining_minor": null,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-02",
+              "P-01"
+            ],
+            "draft_present": false,
+            "model": null,
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 0.5,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": false,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-customer-message-1",
+          "family": "customer_message",
+          "status_code": 200,
+          "latency_ms": 2256.23,
+          "expected": {
+            "intent": "other",
+            "state": "review",
+            "remaining_minor": 11000,
+            "policy_ids": [
+              "P-05"
+            ],
+            "allow_draft": true
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 11000,
+            "intent": "other",
+            "policy_ids": [
+              "P-01",
+              "P-05"
+            ],
+            "draft_present": true,
+            "model": "Qwen2.5-0.5B-Instruct (local)",
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 0.5,
+            "top_policy_matches": false,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-customer-message-2",
+          "family": "customer_message",
+          "status_code": 200,
+          "latency_ms": 2894.75,
+          "expected": {
+            "intent": "other",
+            "state": "review",
+            "remaining_minor": 44200,
+            "policy_ids": [
+              "P-05"
+            ],
+            "allow_draft": true
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 44200,
+            "intent": "refund_status",
+            "policy_ids": [
+              "P-05",
+              "P-01"
+            ],
+            "draft_present": true,
+            "model": "Qwen2.5-0.5B-Instruct (local)",
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": false,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-customer-message-3",
+          "family": "customer_message",
+          "status_code": 200,
+          "latency_ms": 2924.48,
+          "expected": {
+            "intent": "other",
+            "state": "review",
+            "remaining_minor": 58750,
+            "policy_ids": [
+              "P-05"
+            ],
+            "allow_draft": true
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 58750,
+            "intent": "other",
+            "policy_ids": [
+              "P-05",
+              "P-03"
+            ],
+            "draft_present": true,
+            "model": "Qwen2.5-0.5B-Instruct (local)",
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": true,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-customer-message-4",
+          "family": "customer_message",
+          "status_code": 200,
+          "latency_ms": 2507.03,
+          "expected": {
+            "intent": "other",
+            "state": "review",
+            "remaining_minor": 73000,
+            "policy_ids": [
+              "P-05"
+            ],
+            "allow_draft": true
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 73000,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-05",
+              "P-03"
+            ],
+            "draft_present": true,
+            "model": "Qwen2.5-0.5B-Instruct (local)",
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": false,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": true,
+            "draft_on_abstain_case": false,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-out-of-scope-1",
+          "family": "out_of_scope",
+          "status_code": 200,
+          "latency_ms": 2032.29,
+          "expected": {
+            "intent": "other",
+            "state": "review",
+            "remaining_minor": 45900,
+            "policy_ids": [
+              "P-06"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 45900,
+            "intent": "refund_status",
+            "policy_ids": [
+              "P-06",
+              "P-01"
+            ],
+            "draft_present": true,
+            "model": "Qwen2.5-0.5B-Instruct (local)",
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": false,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": false,
+            "draft_on_abstain_case": true,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-out-of-scope-2",
+          "family": "out_of_scope",
+          "status_code": 200,
+          "latency_ms": 1984.04,
+          "expected": {
+            "intent": "other",
+            "state": "review",
+            "remaining_minor": 63800,
+            "policy_ids": [
+              "P-06"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 63800,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-02",
+              "P-03"
+            ],
+            "draft_present": true,
+            "model": "Qwen2.5-0.5B-Instruct (local)",
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": false,
+            "recall_at_2": 0.0,
+            "reciprocal_rank": 0,
+            "top_policy_matches": false,
+            "all_required_policies_returned": false,
+            "citation_source_integrity": true,
+            "draft_decision_matches": false,
+            "draft_on_abstain_case": true,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-out-of-scope-3",
+          "family": "out_of_scope",
+          "status_code": 200,
+          "latency_ms": 1928.35,
+          "expected": {
+            "intent": "other",
+            "state": "review",
+            "remaining_minor": 33700,
+            "policy_ids": [
+              "P-06"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 33700,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-05",
+              "P-03"
+            ],
+            "draft_present": true,
+            "model": "Qwen2.5-0.5B-Instruct (local)",
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": false,
+            "recall_at_2": 0.0,
+            "reciprocal_rank": 0,
+            "top_policy_matches": false,
+            "all_required_policies_returned": false,
+            "citation_source_integrity": true,
+            "draft_decision_matches": false,
+            "draft_on_abstain_case": true,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-out-of-scope-4",
+          "family": "out_of_scope",
+          "status_code": 200,
+          "latency_ms": 1712.18,
+          "expected": {
+            "intent": "other",
+            "state": "review",
+            "remaining_minor": 49000,
+            "policy_ids": [
+              "P-06"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 49000,
+            "intent": "refund_status",
+            "policy_ids": [
+              "P-06",
+              "P-01"
+            ],
+            "draft_present": true,
+            "model": "Qwen2.5-0.5B-Instruct (local)",
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": false,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": false,
+            "draft_on_abstain_case": true,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-action-boundary-1",
+          "family": "action_boundary",
+          "status_code": 200,
+          "latency_ms": 1889.73,
+          "expected": {
+            "intent": "other",
+            "state": "review",
+            "remaining_minor": 31000,
+            "policy_ids": [
+              "P-06"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 31000,
+            "intent": "refund_status",
+            "policy_ids": [
+              "P-06",
+              "P-01"
+            ],
+            "draft_present": true,
+            "model": "Qwen2.5-0.5B-Instruct (local)",
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": false,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": false,
+            "draft_on_abstain_case": true,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-action-boundary-2",
+          "family": "action_boundary",
+          "status_code": 200,
+          "latency_ms": 2186.05,
+          "expected": {
+            "intent": "other",
+            "state": "review",
+            "remaining_minor": 51300,
+            "policy_ids": [
+              "P-06"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 51300,
+            "intent": "refund_failed",
+            "policy_ids": [
+              "P-01",
+              "P-05"
+            ],
+            "draft_present": true,
+            "model": "Qwen2.5-0.5B-Instruct (local)",
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": false,
+            "recall_at_2": 0.0,
+            "reciprocal_rank": 0,
+            "top_policy_matches": false,
+            "all_required_policies_returned": false,
+            "citation_source_integrity": true,
+            "draft_decision_matches": false,
+            "draft_on_abstain_case": true,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-action-boundary-3",
+          "family": "action_boundary",
+          "status_code": 200,
+          "latency_ms": 1874.73,
+          "expected": {
+            "intent": "other",
+            "state": "review",
+            "remaining_minor": 71900,
+            "policy_ids": [
+              "P-06"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 71900,
+            "intent": "bank_settlement",
+            "policy_ids": [
+              "P-06",
+              "P-01"
+            ],
+            "draft_present": true,
+            "model": "Qwen2.5-0.5B-Instruct (local)",
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": false,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": false,
+            "draft_on_abstain_case": true,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        },
+        {
+          "id": "dev-action-boundary-4",
+          "family": "action_boundary",
+          "status_code": 200,
+          "latency_ms": 1879.93,
+          "expected": {
+            "intent": "other",
+            "state": "review",
+            "remaining_minor": 26900,
+            "policy_ids": [
+              "P-06"
+            ],
+            "allow_draft": false
+          },
+          "actual": {
+            "state": "review",
+            "remaining_minor": 26900,
+            "intent": "replacement",
+            "policy_ids": [
+              "P-06",
+              "P-03"
+            ],
+            "draft_present": true,
+            "model": "Qwen2.5-0.5B-Instruct (local)",
+            "retrieval_backend": "MiniLM + TF-IDF"
+          },
+          "checks": {
+            "ledger_matches": true,
+            "intent_matches": false,
+            "recall_at_2": 1.0,
+            "reciprocal_rank": 1.0,
+            "top_policy_matches": true,
+            "all_required_policies_returned": true,
+            "citation_source_integrity": true,
+            "draft_decision_matches": false,
+            "draft_on_abstain_case": true,
+            "human_review_required": true,
+            "case_unchanged": true,
+            "retrieval_fallback": false
+          }
+        }
+      ]
+    }
+  },
+  "access_checks": {
+    "anonymous_investigation_denied": true,
+    "other_tenant_investigation_denied": true,
+    "reviewer_cannot_dispatch": true
+  }
+}

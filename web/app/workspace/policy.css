@@ -1,0 +1,96 @@
+.policyLibrary {
+  border-top: 1px solid #ded8ca;
+  margin-top: 24px;
+  padding-top: 20px;
+  color: #20342b;
+}
+.policyLibraryHeader, .policyPageNav, .policyActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.policyLibraryHeader h3, .policyPreview h4 {
+  margin: 0;
+  letter-spacing: -.02em;
+}
+.policyLibrary .policyLibraryHeader p {
+  margin: 4px 0 0;
+  color: #4c5e51;
+}
+.policyUpload {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  border: 1px solid #ddd7ca;
+  background: #f7f4ec;
+  padding: 14px;
+  margin-top: 16px;
+}
+.policyUpload label {display: grid; gap: 5px; font-weight: 600}
+.policyUpload input {
+  min-width: 0;
+  width: 100%;
+  padding: 8px;
+  font: inherit;
+  font-weight: 400;
+  color: #20342b;
+  background: #fffefa;
+  border: 1px solid #8d9789;
+  border-radius: 4px;
+}
+.policyUpload p {grid-column: 1/-1; margin: 0; color: #4c5e51}
+.policyUpload button {justify-self: start}
+.policyVersions {list-style: none; padding: 0; margin: 14px 0}
+.policyVersions li + li {border-top: 1px solid #e4dfd2}
+.policyVersion {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #20342b;
+  padding: 10px;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.policyVersion:hover, .policyVersion[aria-pressed="true"] {
+  background: #e5ebe0;
+  border-color: #aebba9;
+}
+.policyVersion small {display: block; color: #4c5e51}
+.policyVersion strong {color: #20342b}
+.policyStatus {
+  flex: 0 0 auto;
+  color: #334a3b;
+  background: #e1e7db;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: .8rem;
+}
+.policyPreview {padding: 14px; background: #f7f4ec; border: 1px solid #ded8ca}
+.policyPreview pre, .policyCitation pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 280px;
+  overflow: auto;
+  border-left: 3px solid #9bac93;
+  background: #fffefa;
+  color: #20342b;
+  padding: 14px;
+  font: inherit;
+  line-height: 1.65;
+}
+.policyLibrary .policyHeadings, .policyLibrary .policyNotice {color: #365842}
+.policyActions {justify-content: flex-start; margin-top: 12px}
+.policyCitation {overflow-wrap: anywhere}
+.policyCitation strong {color: #20342b}
+.policyCitation .policyCitationMeta {color: #4c5e51; font-size: .82rem}
+@media (max-width: 640px) {
+  .policyUpload {grid-template-columns: minmax(0, 1fr)}
+  .policyVersion {align-items: flex-start; flex-wrap: wrap}
+}
