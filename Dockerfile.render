@@ -1,0 +1,31 @@
+FROM public.ecr.aws/docker/library/node:24-bookworm-slim AS build
+ENV NEXT_TELEMETRY_DISABLED=1 REFUNDTRACE_API_URL=http://127.0.0.1:8100
+WORKDIR /app/web
+COPY web/package*.json ./
+RUN --mount=type=cache,target=/root/.npm npm ci --no-audit --no-fund --fetch-retries=4 --fetch-timeout=300000 --maxsockets=6 --loglevel=http
+COPY fonts /app/fonts
+COPY fixtures/0482.json /app/fixtures/0482.json
+COPY web/ ./
+ENV NEXT_PUBLIC_ISOLATED_DEMO=true
+RUN --mount=type=cache,target=/root/.npm npm run build && npm prune --omit=dev --no-audit --no-fund --prefer-offline
+
+FROM public.ecr.aws/docker/library/python:3.13-slim-bookworm AS pythonbuild
+WORKDIR /app
+RUN pip install --no-cache-dir uv==0.12.5
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --no-dev --no-install-project --no-cache
+
+FROM public.ecr.aws/docker/library/python:3.13-slim-bookworm
+ENV PATH="/app/.venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+WORKDIR /app
+COPY --from=pythonbuild /app/.venv .venv
+COPY service service
+COPY fixtures fixtures
+COPY db db
+COPY data/policy data/policy
+RUN install -o 10001 -g 10001 -m 700 -d /app/data/local /app/accounts
+COPY --from=build /usr/local/bin/node /usr/local/bin/node
+COPY --from=build /app/web /app/web
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 REFUNDTRACE_API_URL=http://127.0.0.1:8100
+USER 10001:10001
+CMD ["python","-m","service.render_start"]

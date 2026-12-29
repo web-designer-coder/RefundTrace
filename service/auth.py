@@ -170,7 +170,8 @@ def login(payload: Login, request: Request, response: Response):
         token,
         httponly=True,
         samesite="strict",
-        secure=request.url.scheme == "https",
+        secure=request.url.scheme == "https"
+        or os.getenv("REFUNDTRACE_ORIGIN", "").startswith("https://"),
         max_age=28800,
         path="/",
     )

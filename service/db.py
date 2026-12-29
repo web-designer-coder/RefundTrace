@@ -23,7 +23,7 @@ def settings(database=DATABASE, *, owner=False):
             conf.get("REFUNDTRACE_DB_PORT", 5432 if "REFUNDTRACE_DB_HOST" in conf else 15432)
         ),
         "dbname": database,
-        "user": "refundtrace" if owner else ROLE,
+        "user": conf.get("REFUNDTRACE_OWNER", "refundtrace") if owner else ROLE,
         "password": conf["POSTGRES_PASSWORD"] if owner else (LOCAL / "db.key").read_text().strip(),
         "row_factory": dict_row,
         "connect_timeout": 5,

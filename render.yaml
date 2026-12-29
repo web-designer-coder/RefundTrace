@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: refundtrace
+    runtime: docker
+    dockerfilePath: ./Dockerfile.render
+    plan: free
+    region: oregon
+    healthCheckPath: /api/v1/preview/0482
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: refundtrace-db
+          property: connectionString
+      - key: RUNTIME_PASSWORD
+        generateValue: true
+      - key: DEMO_ADMIN
+        generateValue: true
+      - key: DEMO_REVIEWER
+        generateValue: true
+      - key: DEMO_APPROVER
+        generateValue: true
+      - key: DEMO_PEER
+        generateValue: true
+      - key: DEMO_PARTNER_ADMIN
+        generateValue: true
+      - key: LOCAL_AI
+        value: "0"
+databases:
+  - name: refundtrace-db
+    plan: free
+    region: oregon
+    databaseName: refundtrace_dev
+    user: refundtrace_owner
+    postgresMajorVersion: "17"
+    ipAllowList: []
